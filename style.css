@@ -1,5 +1,7 @@
 @charset "UTF-8";
 
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Yeseva+One&display=swap");
+
 :root {
   --ivory: #f7f4ec;
   --ivory-deep: #eee9de;
@@ -13,9 +15,13 @@
   --white: #fffdf8;
   --line: rgba(37, 43, 37, 0.16);
   --max-width: 1180px;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: Arial, Helvetica, sans-serif;
+  --serif: "Yeseva One", "Young Serif", Georgia, serif;
+  --sans: "Comfortaa", Arial, Helvetica, sans-serif;
   --section-title-gap: 48px;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --hero-secondary-size: 1em;
+  --hero-secondary-mobile-size: 1em;
   --menu-background: rgba(247, 244, 236, 0.95);
 }
 
@@ -91,18 +97,6 @@ a {
   letter-spacing: 0.14em;
 }
 
-.brand img {
-  width: 25px;
-  height: 25px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  transition: filter 0.35s ease;
-}
-
-.site-header.is-scrolled .brand img,
-.site-header.is-menu-open .brand img {
-  filter: brightness(0) saturate(100%) invert(18%) sepia(9%) saturate(668%) hue-rotate(72deg);
-}
 
 .site-nav {
   display: flex;
@@ -229,7 +223,7 @@ main {
 }
 
 .hero-content {
-  width: min(90%, 920px);
+  width: min(94%, 1120px);
   padding: 110px 20px 70px;
   text-align: center;
 }
@@ -243,21 +237,29 @@ main {
 }
 
 .hero h1 {
-  max-width: 920px;
+  max-width: 1120px;
   margin-inline: auto;
-  font-size: clamp(54px, 7.1vw, 104px);
+  font-size: clamp(62px, 7.4vw, 112px);
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-wrap: balance;
   text-shadow: 0 8px 35px rgba(14, 18, 14, 0.2);
 }
 
-.hero-content p {
-  max-width: 640px;
-  margin: var(--section-title-gap) auto 31px;
-  font-size: clamp(15px, 1.5vw, 19px);
-  letter-spacing: 0.015em;
-  text-shadow: 0 3px 18px rgba(14, 18, 14, 0.3);
+.hero h1 .hero-line {
+  display: block;
+}
+
+.hero h1 .hero-line-secondary {
+  max-width: 980px;
+  margin: 0.28em auto 0;
+  font-size: var(--hero-secondary-size, 0.48em);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.hero-body {
+  margin-top: clamp(40px, 5vw, 60px);
 }
 
 .outline-button {
@@ -332,14 +334,6 @@ main {
   transform: scale(1.015);
 }
 
-.eyebrow {
-  margin-bottom: 14px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .practice-copy h2 {
   margin-bottom: var(--section-title-gap);
   font-size: clamp(48px, 5.8vw, 80px);
@@ -347,7 +341,7 @@ main {
   letter-spacing: -0.035em;
 }
 
-.practice-copy > p:last-child {
+.practice-body-copy {
   max-width: 640px;
   color: var(--muted);
   font-size: 15px;
@@ -358,6 +352,25 @@ main {
   -webkit-hyphens: none;
   word-break: normal;
   overflow-wrap: normal;
+}
+
+.practice-body-copy p + p {
+  margin-top: 1.8em;
+}
+
+.practice-body-copy h3 {
+  margin: clamp(42px, 4.5vw, 58px) 0 20px;
+  color: var(--charcoal);
+  font-family: var(--serif);
+  font-size: clamp(34px, 3.8vw, 50px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: left;
+}
+
+.practice-body-copy > h3:first-child {
+  margin-top: 0;
 }
 
 .schedule-section {
@@ -424,6 +437,17 @@ br.desktop-schedule-break {
   font-style: italic;
 }
 
+.schedule-location a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.schedule-location a:hover,
+.schedule-location a:focus-visible {
+  color: var(--sage-deep);
+}
+
 .schedule-details p:nth-child(2) {
   transition-delay: 0.08s;
 }
@@ -478,6 +502,10 @@ br.desktop-schedule-break {
   align-items: center;
 }
 
+.about-copy {
+  text-align: right;
+}
+
 .about-copy h2 {
   margin-bottom: var(--section-title-gap);
   font-size: clamp(54px, 6vw, 84px);
@@ -489,8 +517,7 @@ br.desktop-schedule-break {
   color: var(--about-text);
   font-size: 15px;
   line-height: 1.8;
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: right;
   hyphens: none;
   -webkit-hyphens: none;
   word-break: normal;
@@ -546,6 +573,14 @@ br.desktop-schedule-break {
   letter-spacing: -0.04em;
 }
 
+.contact-heading p {
+  max-width: 640px;
+  margin: var(--section-title-gap) auto 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
 .contact-layout {
   max-width: 720px;
 }
@@ -589,45 +624,12 @@ br.desktop-schedule-break {
     border-color 0.25s ease;
 }
 
-.social-links a:not(.is-disabled):hover {
+.social-links a:hover {
   color: var(--white);
   background: var(--charcoal);
   border-color: var(--charcoal);
 }
 
-.social-links a.is-disabled {
-  color: #8d918b;
-  background: #e2e3df;
-  border-color: #b8bbb5;
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.social-links a.is-disabled::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 9px);
-  z-index: 2;
-  padding: 5px 8px;
-  color: var(--white);
-  background: var(--charcoal);
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.social-links a.is-disabled:hover::after,
-.social-links a.is-disabled.is-tooltip-visible::after {
-  opacity: 1;
-  visibility: visible;
-}
 
 .social-links img {
   width: 22px;
@@ -637,14 +639,10 @@ br.desktop-schedule-break {
   transition: filter 0.25s ease;
 }
 
-.social-links a:not(.is-disabled):hover img {
+.social-links a:hover img {
   filter: brightness(0) invert(1);
 }
 
-.social-links a.is-disabled img {
-  filter: brightness(0);
-  opacity: 0.42;
-}
 
 .location-link {
   width: 180px;
@@ -787,17 +785,29 @@ footer {
     padding: 0 16px;
   }
 
+  .brand {
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+  }
+
+
   .hero-content {
     padding-top: 95px;
   }
 
   .hero h1 {
-    font-size: clamp(47px, 15vw, 70px);
+    font-size: clamp(50px, 14vw, 72px);
   }
 
-  .hero-content p {
-    margin-top: var(--section-title-gap);
-    font-size: 15px;
+  .hero h1 .hero-line-secondary {
+    margin-top: 0.38em;
+    font-size: var(--hero-secondary-mobile-size, 0.48em);
+    line-height: 1.14;
+  }
+
+  .hero-body {
+    margin-top: 32px;
   }
 
 
@@ -960,23 +970,23 @@ footer {
     display: block;
   }
 
-  .practice-copy .eyebrow {
-    margin-bottom: 14px;
-  }
-
   .practice-copy h2,
   .about-copy h2 {
     margin-bottom: 0;
     font-size: clamp(39px, 12vw, 49px);
   }
 
-  .practice-copy > p:last-child,
+  .practice-body-copy,
   .about-copy p {
     margin-top: 0;
   }
 
-  .practice-copy > p:last-child {
+  .practice-body-copy {
     color: var(--muted);
+  }
+
+  .practice-body-copy h3 {
+    font-size: clamp(34px, 10vw, 42px);
   }
 
   .mobile-inline-image {
@@ -1070,5 +1080,371 @@ footer {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Version 14 — Sacred Circle: sculptural rounded serif with a geometric, meditative sans. */
+.hero h1,
+.practice-copy h2,
+.about-copy h2,
+.schedule-copy h2,
+.contact-heading h2,
+.practice-body-copy h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+/* Both hero lines deliberately use exactly the same font size. */
+.hero h1 {
+  max-width: 1180px;
+  font-size: clamp(34px, 4.2vw, 64px);
+  line-height: 0.99;
+  letter-spacing: -0.026em;
+}
+
+.hero h1 .hero-line,
+.hero h1 .hero-line-secondary {
+  display: block;
+  max-width: none;
+  font-size: 1em;
+  line-height: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+
+.hero h1 .hero-line-secondary {
+  margin: 0.18em auto 0;
+}
+
+.practice-copy h2,
+.about-copy h2,
+.schedule-copy h2,
+.contact-heading h2 {
+  letter-spacing: -0.012em;
+}
+
+.practice-body-copy h3 {
+  letter-spacing: -0.018em;
+}
+
+body,
+.brand,
+.site-nav a,
+.outline-button {
+  font-family: var(--sans);
+}
+
+body {
+  font-weight: 400;
+}
+
+.brand {
+  font-weight: 600;
+  letter-spacing: 0.11em;
+}
+
+.site-nav a {
+  font-weight: 500;
+  letter-spacing: 0.085em;
+}
+
+@media (max-width: 620px) {
+  .hero-content {
+    width: 100%;
+    padding-inline: 8px;
+  }
+
+  .hero h1 {
+    font-size: clamp(17px, 5.1vw, 28px);
+  }
+
+  .hero h1 .hero-line-secondary {
+    margin-top: 0.24em;
+    font-size: 1em;
+  }
+}
+
+/* Version 35 — Open Horizon — Minimal Whisper. */
+:root { --section-title-gap: 39px; }
+
+.hero-content {
+  width: min(97%, 1360px);
+  padding-inline: 12px;
+}
+
+.hero h1 {
+  max-width: 1320px;
+  font-size: clamp(46px, 5vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.043em;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 10px 40px rgba(14, 18, 14, 0.22);
+}
+
+.hero h1 .hero-line,
+.hero h1 .hero-line-secondary {
+  display: block;
+  max-width: none;
+  margin-inline: auto;
+  font-size: 1em;
+  line-height: inherit;
+  letter-spacing: inherit;
+  white-space: normal;
+}
+
+.hero h1 .hero-line-secondary {
+  margin-top: 0.12em;
+}
+
+.practice-copy h2 { font-size: clamp(40px, 4.1vw, 58px); }
+.about-copy h2,
+.schedule-copy h2,
+.contact-heading h2 { font-size: clamp(42px, 4.3vw, 62px); }
+.practice-body-copy h3 { font-size: clamp(30px, 2.9vw, 40px); }
+body { font-weight: 400; }
+
+@media (max-width: 760px) {
+  .hero-content {
+    width: 100%;
+    padding-inline: 14px;
+  }
+
+  .hero h1 {
+    max-width: 96vw;
+    font-size: clamp(42px, 9.5vw, 50px);
+    line-height: 0.99;
+    letter-spacing: -0.038em;
+  }
+
+  .hero h1 .hero-line,
+  .hero h1 .hero-line-secondary {
+    display: inline;
+    margin: 0;
+    white-space: normal;
+  }
+
+  .hero h1 .hero-line-secondary::before {
+    content: " ";
+  }
+
+  .practice-copy h2 { font-size: clamp(36px, 8vw, 38px); }
+  .about-copy h2,
+  .schedule-copy h2,
+  .contact-heading h2 { font-size: clamp(38px, 8.4vw, 40px); }
+  .practice-body-copy h3 { font-size: clamp(27px, 6.5vw, 30px); }
+}
+
+
+/* Final selected hierarchy: equal primary titles and equal secondary titles. */
+:root {
+  --primary-title-size: clamp(42px, 4.3vw, 62px);
+  --secondary-title-size: clamp(27px, 2.55vw, 36px);
+}
+
+.hero h1,
+.practice-copy h2,
+.schedule-copy h2,
+.about-copy h2,
+.contact-heading h2 {
+  font-family: var(--serif);
+  font-size: var(--primary-title-size);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.018em;
+}
+
+.hero h1 {
+  max-width: 1120px;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.hero-subtitle,
+.practice-body-copy h3 {
+  font-family: var(--serif);
+  font-size: var(--secondary-title-size);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.014em;
+}
+
+.hero-subtitle {
+  max-width: 920px;
+  margin: 0.72em auto 0;
+  color: inherit;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 6px 26px rgba(14, 18, 14, 0.22);
+}
+
+.hero-body {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.practice-copy h2,
+.schedule-copy h2,
+.about-copy h2,
+.contact-heading h2 {
+  margin-bottom: var(--section-title-gap);
+}
+
+.practice-body-copy h3 {
+  margin: clamp(38px, 4vw, 52px) 0 20px;
+}
+
+.practice-body-copy > h3:first-child {
+  margin-top: 0;
+}
+
+.schedule-details p,
+.schedule-details a {
+  font-family: var(--sans);
+  font-weight: 400;
+}
+
+.schedule-details a {
+  font-weight: inherit;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --primary-title-size: clamp(38px, 10vw, 44px);
+    --secondary-title-size: clamp(23px, 6.2vw, 27px);
+  }
+
+  .hero-content {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  .hero h1 {
+    max-width: 94vw;
+    font-size: var(--primary-title-size);
+    line-height: 1;
+    letter-spacing: -0.024em;
+  }
+
+  .hero-subtitle {
+    max-width: 92vw;
+    margin-top: 0.72em;
+    font-size: var(--secondary-title-size);
+    line-height: 1.1;
+  }
+
+  .practice-copy h2,
+  .schedule-copy h2,
+  .about-copy h2,
+  .contact-heading h2 {
+    font-size: var(--primary-title-size);
+  }
+
+  .practice-body-copy h3 {
+    font-size: var(--secondary-title-size);
+  }
+}
+
+/* Practice subsection spacing only. Titles and text deliberately inherit the
+   same [data-reveal] opacity and directional translate effect used everywhere
+   else on the website. */
+.practice-subsection + .practice-subsection {
+  margin-top: clamp(38px, 4vw, 52px);
+}
+
+.practice-subsection-title {
+  margin: 0 0 20px;
+}
+
+@media (max-width: 760px) {
+  .practice-subsection + .practice-subsection {
+    margin-top: 38px;
+  }
+
+  .practice-subsection-title {
+    margin-bottom: 18px;
+  }
+}
+
+/* Color version 3 — Blush Taupe & Walnut.
+   Color-only overrides inspired by the supplied flyer. */
+:root {
+  --ivory: #f6f0ed;
+  --ivory-deep: #e2d3cd;
+  --sage-pale: #ebe0dc;
+  --practice-image-bg: #cfbdb5;
+  --sage-deep: #6a4b3d;
+  --charcoal: #47332c;
+  --muted: #765f57;
+  --about-text: #69524a;
+  --footer-text: #806c64;
+  --white: #fff9f6;
+  --line: rgba(106, 75, 61, 0.18);
+  --menu-background: rgba(246, 240, 237, 0.96);
+}
+
+body {
+  background:
+    radial-gradient(circle at 7% 8%, rgba(207, 189, 181, 0.30), transparent 23rem),
+    radial-gradient(circle at 93% 19%, rgba(235, 224, 220, 0.76), transparent 28rem),
+    var(--ivory);
+}
+
+.hero-slide {
+  filter: saturate(0.44) sepia(0.25) contrast(0.94) brightness(1.04) hue-rotate(340deg);
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(106, 75, 61, 0.10), rgba(71, 51, 44, 0.38)),
+    linear-gradient(90deg, rgba(246, 240, 237, 0.13), rgba(207, 189, 181, 0.10) 48%, rgba(106, 75, 61, 0.18)),
+    rgba(106, 75, 61, 0.10);
+}
+
+.hero::after {
+  background: linear-gradient(180deg, transparent, rgba(71, 51, 44, 0.30));
+}
+
+.hero h1,
+.hero-subtitle {
+  text-shadow: 0 8px 34px rgba(55, 37, 32, 0.23);
+}
+
+.outline-button {
+  border-color: rgba(255, 249, 246, 0.84);
+}
+
+.practice-image img,
+.mobile-practice-image img {
+  filter: saturate(0.50) sepia(0.22) contrast(0.96) brightness(1.04) hue-rotate(340deg);
+}
+
+.about-main img,
+.mobile-about-image img {
+  filter: saturate(0.46) sepia(0.26) contrast(0.96) brightness(1.04) hue-rotate(340deg);
+}
+
+.social-links img,
+.location-link img {
+  filter: brightness(0) saturate(100%) sepia(22%) saturate(1038%) hue-rotate(335deg) brightness(72%) contrast(86%);
+}
+
+.social-links a:hover img,
+.location-link:hover img {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 920px) {
+  .site-nav {
+    box-shadow: 0 24px 55px rgba(71, 51, 44, 0.14);
+  }
+}
+
+/* Final hero-title enlargement: affects only “Move with breath”. */
+.hero h1 {
+  font-size: clamp(52px, 5.6vw, 86px);
+}
+
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: clamp(46px, 11.5vw, 58px);
   }
 }

@@ -20,6 +20,8 @@
   --primary-title-size: clamp(42px, 4.3vw, 62px);
   --secondary-title-size: clamp(27px, 2.55vw, 36px);
   --header-height: 41px;
+  --body-text-size: 15px;
+  --schedule-text-size: clamp(16px, 1.35vw, 19px);
 }
 
 * {
@@ -352,7 +354,7 @@ main {
 .practice-body-copy {
   max-width: 640px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--body-text-size);
   line-height: 1.8;
   text-align: left;
   text-justify: auto;
@@ -390,6 +392,9 @@ main {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  font-family: var(--sans);
+  font-size: var(--schedule-text-size);
+  line-height: 1.35;
 }
 
 .schedule-details p {
@@ -400,10 +405,10 @@ main {
   justify-content: center;
   align-items: center;
   color: var(--charcoal);
-  font-family: var(--sans);
-  font-size: clamp(16px, 1.35vw, 19px);
+  font-family: inherit;
+  font-size: inherit;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: inherit;
   text-align: center;
 }
 
@@ -415,16 +420,66 @@ main {
   font-style: italic;
 }
 
-.schedule-location a {
-  color: inherit;
-  text-decoration: none;
-  font-weight: inherit;
-  transition: color 0.25s ease;
+.schedule-time {
+  flex-direction: column;
+  gap: 0.3em;
 }
 
-.schedule-location a:hover,
-.schedule-location a:focus-visible {
-  color: var(--sage-deep);
+.schedule-levels {
+  display: block;
+  font-family: var(--sans);
+  font-size: var(--schedule-text-size);
+  font-weight: inherit;
+  line-height: 1.35;
+  letter-spacing: inherit;
+}
+
+.schedule-details p,
+.schedule-details a,
+.schedule-details span,
+.schedule-details em {
+  font-family: var(--sans);
+  font-size: var(--schedule-text-size);
+  line-height: 1.35;
+}
+
+.schedule-highlight {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 400;
+  text-shadow: none;
+  transition: text-shadow 0.2s ease;
+}
+
+.schedule-location-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18em;
+}
+
+.schedule-venue,
+.schedule-address {
+  display: block;
+}
+
+.schedule-venue em {
+  font-style: italic;
+}
+
+.schedule-highlight:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .schedule-highlight:hover {
+    text-shadow:
+      0 0 5px rgba(255, 224, 164, 0.92),
+      0 0 10px rgba(239, 164, 112, 0.72),
+      0 0 17px rgba(162, 79, 57, 0.36);
+  }
 }
 
 .schedule-details p:nth-child(2) {
@@ -487,7 +542,7 @@ main {
 
 .about-copy p {
   color: var(--about-text);
-  font-size: 15px;
+  font-size: var(--body-text-size);
   line-height: 1.8;
   text-align: right;
   hyphens: none;
@@ -538,7 +593,7 @@ main {
   max-width: 640px;
   margin: var(--section-title-gap) auto 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--body-text-size);
   line-height: 1.8;
 }
 
@@ -912,6 +967,10 @@ footer {
     object-position: 44% 30%;
     filter: saturate(0.76) sepia(0.19) contrast(0.98) brightness(1.03) hue-rotate(350deg);
     transform: translate3d(0, var(--reverse-scroll-y, 0px), 0) scale(1.02);
+  }
+
+  .contact-desktop-break {
+    display: none;
   }
 }
 

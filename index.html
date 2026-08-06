@@ -15,9 +15,9 @@
   <meta name="twitter:title" content="ASHTANGA YOGA with Silvia" />
   <meta name="twitter:description" content="ASHTANGA YOGA with Silvia" />
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/Comfortaa-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/YesevaOne-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="style.css" as="style" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -34,7 +34,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
       <a class="is-active" href="#home" aria-current="location">Home</a>
       <a href="#practice">The practice</a>
-      <a href="#schedule">Schedule</a>
+      <a href="#schedule">Classes</a>
       <a href="#about">Bio</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -97,7 +97,7 @@
 
     <section id="schedule" class="schedule-section">
       <div class="schedule-copy section-shell">
-        <h2 data-reveal data-reveal-role="title">Schedule</h2>
+        <h2 data-reveal data-reveal-role="title">Classes</h2>
 
         <div class="schedule-details">
           <p class="schedule-time" data-reveal data-reveal-role="body" data-reveal-group="schedule-body" data-reveal-target=".schedule-details">
@@ -113,6 +113,13 @@
           <p class="schedule-invitation" data-reveal data-reveal-role="body" data-reveal-group="schedule-body" data-reveal-target=".schedule-details">
             <a class="schedule-highlight schedule-contact-link" href="#contact">Come and try it out — your first lesson is free!</a>
           </p>
+        </div>
+
+        <div class="flyer-thumb-row flyer-title-below" data-reveal data-reveal-role="body">
+          <button class="flyer-thumb-trigger" type="button" data-open-flyer aria-label="View the class flyer">
+            <img src="pic/Ashtangayogawithsilvia-thumbnail.webp" alt="" width="280" height="396" loading="lazy" decoding="async" />
+            <span><strong>Class flyer</strong></span>
+          </button>
         </div>
       </div>
     </section>
@@ -188,6 +195,7 @@
     const schedulePhoneLayout = window.matchMedia('(max-width: 620px)');
     const sectionPhoneLayout = window.matchMedia('(max-width: 760px)');
     const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 
     function getStableDocumentTop(element) {
       let top = 0;
@@ -703,6 +711,7 @@
 
       slide.addEventListener('load', finish, { once: true });
       slide.addEventListener('error', finish, { once: true });
+
       slide.src = slide.dataset.src;
       slide.removeAttribute('data-src');
     }
@@ -759,5 +768,65 @@
     updateSlideshowState();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "887d227734854d7f9cc9e017f270b0ea"}'></script><!-- End Cloudflare Web Analytics -->
+
+  <dialog class="flyer-dialog" id="flyer-dialog" aria-label="Class flyer">
+    <div class="flyer-dialog-panel">
+      <button class="flyer-dialog-close" type="button" data-close-flyer aria-label="Close flyer">&times;</button>
+      <img class="flyer-dialog-image" src="pic/Ashtangayogawithsilvia-thumbnail.webp" data-full-src="pic/Ashtangayogawithsilvia-preview.webp" alt="September 2026 Ashtanga Yoga class flyer with Tuesday class time, Basel location, contact details, and a first-class-free invitation" width="900" height="1274" decoding="async" />
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const flyerDialog = document.querySelector('#flyer-dialog');
+      const flyerTriggers = document.querySelectorAll('[data-open-flyer]');
+      const flyerClose = flyerDialog?.querySelector('[data-close-flyer]');
+      const flyerImage = flyerDialog?.querySelector('.flyer-dialog-image');
+      let fullFlyerRequested = false;
+
+      function requestFullFlyer() {
+        if (!flyerImage || fullFlyerRequested) return;
+        const fullSource = flyerImage.dataset.fullSrc;
+        if (!fullSource) return;
+
+        fullFlyerRequested = true;
+        const preloader = new Image();
+        preloader.decoding = 'async';
+        preloader.addEventListener('load', () => {
+          flyerImage.src = fullSource;
+          flyerImage.removeAttribute('data-full-src');
+        }, { once: true });
+        preloader.addEventListener('error', () => {
+          fullFlyerRequested = false;
+        }, { once: true });
+        preloader.src = fullSource;
+      }
+
+      function openFlyer() {
+        if (!flyerDialog) return;
+        requestFullFlyer();
+        if (typeof flyerDialog.showModal === 'function') {
+          flyerDialog.showModal();
+        } else {
+          window.open('pic/Ashtangayogawithsilvia.pdf', '_blank', 'noopener,noreferrer');
+        }
+      }
+
+      flyerTriggers.forEach((trigger) => {
+        trigger.addEventListener('pointerenter', requestFullFlyer, { once: true });
+        trigger.addEventListener('focus', requestFullFlyer, { once: true });
+        trigger.addEventListener('click', openFlyer);
+      });
+      flyerClose?.addEventListener('click', () => flyerDialog.close());
+      flyerDialog?.addEventListener('click', (event) => {
+        if (event.target === flyerDialog) flyerDialog.close();
+      });
+
+      if (new URLSearchParams(window.location.search).has('showFlyer')) {
+        window.addEventListener('load', openFlyer, { once: true });
+      }
+    })();
+  </script>
+
 </body>
 </html>

@@ -1,5 +1,21 @@
 @charset "UTF-8";
 
+@font-face {
+  font-family: "Comfortaa";
+  src: url("fonts/Comfortaa-VariableFont_wght.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Yeseva One";
+  src: url("fonts/YesevaOne-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --ivory: #fff4ea;
   --ivory-deep: #efcdbb;
@@ -674,7 +690,7 @@ main {
   border: 1px solid var(--charcoal);
   border-radius: 999px;
   text-decoration: none;
-  font-size: 13px;
+  font-size: var(--body-text-size);
   font-weight: 400;
   transition:
     color 0.25s ease,
@@ -1063,5 +1079,166 @@ footer {
 
   .menu-toggle {
     display: none !important;
+  }
+}
+
+
+/* Shared flyer lightbox */
+.flyer-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: fit-content;
+  max-width: 94vw;
+  max-height: 94vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+}
+
+.flyer-dialog::backdrop {
+  background: rgba(59, 41, 37, 0.44);
+  -webkit-backdrop-filter: blur(10px) saturate(0.86);
+  backdrop-filter: blur(10px) saturate(0.86);
+}
+
+.flyer-dialog-panel {
+  position: relative;
+  width: fit-content;
+  max-width: 94vw;
+  max-height: 92vh;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: 0 28px 90px rgba(59, 41, 37, 0.34);
+}
+
+.flyer-dialog-close {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 250, 245, 0.82);
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(59, 41, 37, 0.62);
+  font: 300 27px/1 Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.flyer-dialog-close:hover {
+  background: rgba(59, 41, 37, 0.88);
+  border-color: var(--white);
+}
+
+.flyer-dialog-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 94vw;
+  max-height: 92vh;
+  object-fit: contain;
+}
+
+.flyer-dialog-close:focus-visible,
+[data-open-flyer]:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 4px;
+}
+
+@media (max-width: 620px) {
+  .flyer-dialog-close {
+    top: 8px;
+    left: 8px;
+  }
+}
+
+/* Variant: centered full-flyer thumbnail */
+
+.flyer-thumb-row {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.flyer-thumb-trigger {
+  padding: 0;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: var(--charcoal);
+  background: transparent;
+  border: 0;
+  font-family: var(--sans);
+  font-size: var(--schedule-text-size);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: none;
+  cursor: pointer;
+  transition: text-shadow 0.2s ease;
+}
+
+.flyer-thumb-trigger img {
+  display: block;
+  width: clamp(108px, 11vw, 132px);
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  box-shadow: 0 12px 30px rgba(59, 41, 37, 0.18);
+}
+
+.flyer-thumb-trigger strong {
+  display: block;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flyer-thumb-trigger:hover {
+    text-shadow:
+      0 0 5px rgba(255, 224, 164, 0.92),
+      0 0 10px rgba(239, 164, 112, 0.72),
+      0 0 17px rgba(162, 79, 57, 0.36);
+  }
+}
+
+@media (max-width: 620px) {
+  .flyer-thumb-row {
+    position: relative;
+    margin-top: 0;
+    padding: 34px 16px 0;
+  }
+
+  .flyer-thumb-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 25%;
+    height: 1px;
+    background: var(--line);
+    transform: translateX(-50%);
+  }
+
+  .flyer-thumb-trigger {
+    gap: 12px;
+  }
+
+  .flyer-thumb-trigger img {
+    width: 108px;
   }
 }

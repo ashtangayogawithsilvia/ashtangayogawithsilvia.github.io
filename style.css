@@ -1,5 +1,40 @@
 @charset "UTF-8";
 
+/* ===========================================================================
+   LAYOUT BREAKPOINTS
+
+   Expressed in em, not px. 1em here is the reader's browser font-size
+   setting, so someone who enlarges text reaches the roomier layout at the
+   viewport width where they actually need it. At the 16px default these
+   land on the familiar round pixel values shown below.
+
+     <= 38.75em   (620px)   phone      tighter gutters, phone padding on the
+                                       schedule cells, flyer divider
+     <= 47.5em    (760px)   compact    sections collapse to one column and
+                                       the desktop side images swap for the
+                                       inline mobile figures
+     >= 47.5001em (760px)   wide       two-column practice/about. The .0001
+                                       is deliberate: it leaves no width that
+                                       fails both this and the <= 47.5em
+                                       query, which a plain 48em would
+     <= 57.5em    (920px)   nav        hamburger replaces the inline nav
+     <= 62.5em    (1000px)  schedule   schedule stacks. Three columns cannot
+                                       hold the venue address on one line
+                                       much below this, so it stacks before
+                                       it is forced to wrap
+
+   Three are mirrored by matchMedia() in index.html and must move together:
+     sectionPhoneLayout      (max-width: 47.5em)
+     compactNavigation       (max-width: 57.5em)
+     scheduleStackedLayout   (max-width: 62.5em)
+
+   Also in use, none of them layout: (hover: hover) and (pointer: fine),
+   prefers-reduced-motion, print.
+
+   Numbers inside min()/clamp() calls (640, 720, 980, 1120, 1180) are content
+   measures, not breakpoints, and have nothing to do with this scale.
+   =========================================================================== */
+
 @font-face {
   font-family: "Comfortaa";
   src: url("fonts/Comfortaa-VariableFont_wght.woff2") format("woff2");
@@ -32,12 +67,12 @@
   --serif: "Yeseva One", Georgia, serif;
   --sans: "Comfortaa", Arial, Helvetica, sans-serif;
   --section-title-gap: 39px;
-  --primary-title-size: clamp(42px, 4.3vw, 62px);
-  --secondary-title-size: clamp(27px, 2.55vw, 36px);
-  --header-height: 41px;
+  --primary-title-size: clamp(2.625rem, 4.3vw, 3.875rem);
+  --secondary-title-size: clamp(1.6875rem, 2.55vw, 2.25rem);
+  --header-height: 2.5625rem;
   --header-pad: clamp(18px, 4.5vw, 60px);
-  --body-text-size: 16px;
-  --schedule-text-size: clamp(16px, 1.35vw, 19px);
+  --body-text-size: 1rem;
+  --schedule-text-size: clamp(1rem, 1.35vw, 1.1875rem);
   --side-image-width: clamp(210px, 27.9vw, 329px);
   --hero-slide-interval: 5.2s;
 
@@ -137,7 +172,7 @@ a {
   border-radius: 999px;
   box-shadow: 0 6px 20px rgba(59, 41, 37, 0.28);
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.085em;
   text-transform: uppercase;
@@ -158,7 +193,7 @@ a {
 .brand,
 .site-nav a {
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.085em;
   -webkit-text-stroke: 0.2px currentColor;
@@ -327,7 +362,7 @@ main {
 .hero h1 {
   max-width: 1120px;
   margin-inline: auto;
-  font-size: clamp(52px, 5.6vw, 86px);
+  font-size: clamp(3.25rem, 5.6vw, 5.375rem);
   text-wrap: balance;
   text-shadow: 0 8px 34px rgba(59, 41, 37, 0.24);
 }
@@ -355,8 +390,8 @@ main {
 }
 
 .outline-button {
-  min-width: 142px;
-  min-height: 46px;
+  min-width: 8.875rem;
+  min-height: 2.875rem;
   padding: 0 24px;
   display: inline-flex;
   justify-content: center;
@@ -365,7 +400,7 @@ main {
   border-radius: 999px;
   text-decoration: none;
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -462,7 +497,7 @@ main {
 }
 
 .schedule-details p {
-  min-height: 124px;
+  min-height: 7.75rem;
   margin: 0;
   padding: 20px clamp(24px, 3.2vw, 44px);
   display: flex;
@@ -487,14 +522,6 @@ main {
 .schedule-time {
   flex-direction: column;
   gap: 0.3em;
-}
-
-/* Each of these is authored as its own line. nowrap stops the browser
-   inserting a second break partway through one of them. */
-.schedule-time span,
-.schedule-venue,
-.schedule-address {
-  white-space: nowrap;
 }
 
 .schedule-levels {
@@ -760,9 +787,8 @@ main {
 }
 
 .location-link {
-  width: 180px;
-  height: 46px;
-  min-height: 46px;
+  min-width: 11.25rem;
+  min-height: 2.875rem;
   padding: 0 20px;
   display: inline-flex;
   justify-content: center;
@@ -805,7 +831,7 @@ footer {
   color: var(--footer-text);
   background: var(--ivory-deep);
   text-align: center;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
 }
 
@@ -838,7 +864,7 @@ footer {
   display: none;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 57.5em) {
   .menu-toggle {
     display: block;
   }
@@ -880,11 +906,48 @@ footer {
     align-self: center;
     text-align: center;
   }
+
+  /* Without JavaScript the toggle cannot open anything, so the panel would
+     be unreachable. Hide the dead control and lay the links out as a static
+     wrapping row instead. The .js class is set in <head> before first paint,
+     so scripted visits never see this. */
+  html:not(.js) .menu-toggle {
+    display: none;
+  }
+
+  html:not(.js) .site-header {
+    height: auto;
+    min-height: var(--header-height);
+    flex-wrap: wrap;
+    padding-block: 8px;
+    row-gap: 4px;
+  }
+
+  html:not(.js) .site-nav {
+    position: static;
+    width: auto;
+    padding: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 clamp(10px, 3vw, 22px);
+    color: inherit;
+    background: none;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  html:not(.js) .site-nav a {
+    padding: 4px 0;
+  }
 }
 
 /* 760.02px rather than 761px so no fractional viewport width can fall
    between this query and the max-width: 760px one below. */
-@media (min-width: 760.02px) {
+@media (min-width: 47.5001em) {
   .practice-layout,
   .about-layout {
     gap: clamp(32px, 5vw, 80px);
@@ -933,11 +996,11 @@ footer {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   :root {
     --section-title-gap: 38px;
-    --primary-title-size: clamp(38px, 10vw, 44px);
-    --secondary-title-size: clamp(23px, 6.2vw, 27px);
+    --primary-title-size: clamp(2.375rem, 10vw, 2.75rem);
+    --secondary-title-size: clamp(1.4375rem, 6.2vw, 1.6875rem);
   }
 
   .hero-content {
@@ -947,7 +1010,7 @@ footer {
 
   .hero h1 {
     max-width: 94vw;
-    font-size: clamp(46px, 11.5vw, 58px);
+    font-size: clamp(2.875rem, 11.5vw, 3.625rem);
     letter-spacing: -0.024em;
   }
 
@@ -1063,7 +1126,7 @@ footer {
 /* Below this width three columns cannot hold "Im Westfeld 19, 4055 Basel"
    on one line, so the schedule stacks instead of wrapping mid-address.
    Kept in sync with scheduleStackedLayout in index.html. */
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .schedule-details {
     grid-template-columns: 1fr;
   }
@@ -1090,7 +1153,7 @@ footer {
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 38.75em) {
   :root {
     --header-pad: 16px;
   }
@@ -1200,13 +1263,13 @@ footer {
   top: 10px;
   left: 10px;
   z-index: 2;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid rgba(255, 250, 245, 0.82);
   border-radius: 50%;
   color: var(--white);
   background: rgba(59, 41, 37, 0.62);
-  font: 300 27px/1 Arial, sans-serif;
+  font: 300 1.6875rem/1 Arial, sans-serif;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
@@ -1231,7 +1294,7 @@ footer {
   outline-offset: 4px;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 38.75em) {
   .flyer-dialog-close {
     top: 8px;
     left: 8px;
@@ -1291,7 +1354,7 @@ footer {
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 38.75em) {
   .flyer-thumb-row {
     position: relative;
     margin-top: 0;

@@ -103,11 +103,12 @@
       <div class="schedule-copy section-shell">
         <h2 data-reveal>Classes</h2>
 
+        <p class="schedule-levels" data-reveal data-reveal-target=".schedule-details">All levels welcome!</p>
+
         <div class="schedule-details">
           <p class="schedule-time" data-reveal data-reveal-target=".schedule-details">
             <span>Starting&nbsp;September 2026:</span>
             <span>Tuesday 07:00–08:15</span>
-            <span class="schedule-levels">All levels welcome!</span>
           </p>
           <p class="schedule-location" data-reveal data-reveal-target=".schedule-details">
             <a class="schedule-highlight schedule-location-link" href="https://maps.app.goo.gl/HZg1mu7qRAue2WJt5" target="_blank" rel="noopener noreferrer">
@@ -164,26 +165,18 @@
 
       <div class="contact-layout section-shell">
         <div class="contact-card">
-          <!-- The WhatsApp and Instagram glyphs are official brand marks. The dark
-               and light states are two separate official files cross-faded on hover,
-               so the marks are never recoloured, filtered or masked. Generic icons
-               carry .social-generic and are tinted in CSS instead. -->
+          <!-- The icons are CSS background images on ::before/::after rather than
+               <img> elements, so the browser's image machinery (drag ghost, image
+               context menu, selection box) never touches them. The WhatsApp and
+               Instagram marks are official files used unmodified; the generic
+               icons are tinted with a filter. File names live in style.css. -->
           <div class="social-links">
-            <a href="https://wa.me/41784225587?text=Hello%20Silvia%2C%20I%27d%20like%20to%20know%20more%20about%20your%20Ashtanga%20yoga%20classes." target="_blank" rel="noopener noreferrer" aria-label="Contact Silvia via WhatsApp" data-reveal data-reveal-target=".contact-card">
-              <img class="glyph glyph-dark" src="pic/Digital_Glyph_Black_RGB_2026.svg" alt="" width="22" height="22" loading="lazy" decoding="async" />
-              <img class="glyph glyph-light" src="pic/Print_Glyph_White_CMYK_2026.svg" alt="" width="22" height="22" loading="lazy" decoding="async" />
-            </a>
-            <a class="social-generic" href="mailto:ashtangayoga.withsilvia@gmail.com" aria-label="Email Silvia" data-reveal data-reveal-target=".contact-card">
-              <img src="pic/email.svg" alt="" width="22" height="22" loading="lazy" decoding="async" />
-            </a>
-            <a href="https://www.instagram.com/silvia.ashtangayoga/" target="_blank" rel="noopener noreferrer" aria-label="Visit Silvia Ashtanga yoga on Instagram" data-reveal data-reveal-target=".contact-card">
-              <img class="glyph glyph-dark" src="pic/Instagram_Glyph_Black.svg" alt="" width="22" height="22" loading="lazy" decoding="async" />
-              <img class="glyph glyph-light" src="pic/Instagram_Glyph_White.svg" alt="" width="22" height="22" loading="lazy" decoding="async" />
-            </a>
+            <a class="social-whatsapp" href="https://wa.me/41784225587?text=Hello%20Silvia%2C%20I%27d%20like%20to%20know%20more%20about%20your%20Ashtanga%20yoga%20classes." target="_blank" rel="noopener noreferrer" aria-label="Contact Silvia via WhatsApp" data-reveal data-reveal-target=".contact-card"></a>
+            <a class="social-email" href="mailto:ashtangayoga.withsilvia@gmail.com" aria-label="Email Silvia" data-reveal data-reveal-target=".contact-card"></a>
+            <a class="social-instagram" href="https://www.instagram.com/silvia.ashtangayoga/" target="_blank" rel="noopener noreferrer" aria-label="Visit Silvia Ashtanga yoga on Instagram" data-reveal data-reveal-target=".contact-card"></a>
           </div>
 
           <a class="location-link" href="https://www.google.com/search?tbm=isch&amp;q=Basel%2C+Switzerland" target="_blank" rel="noopener noreferrer" aria-label="View images of Basel, Switzerland" data-reveal data-reveal-target=".contact-card">
-            <img src="pic/location.svg" alt="" width="20" height="20" loading="lazy" decoding="async" />
             <span>Basel, CH</span>
           </a>
         </div>
@@ -221,6 +214,21 @@
       const scheduleStackedLayout = window.matchMedia('(max-width: 62.5em)');
       const sectionPhoneLayout = window.matchMedia('(max-width: 47.5em)');
       const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // The slideshow cadence is defined once in CSS because the same value also
+      // drives the hero zoom transition. Read it here so the timer stays in sync.
+      function cssTimeToMilliseconds(value) {
+        const normalized = value.trim().toLowerCase();
+        const numericValue = Number.parseFloat(normalized);
+        if (!Number.isFinite(numericValue)) return 0;
+        if (normalized.endsWith('ms')) return numericValue;
+        if (normalized.endsWith('s')) return numericValue * 1000;
+        return 0;
+      }
+
+      const heroSlideIntervalMs = cssTimeToMilliseconds(
+        getComputedStyle(document.documentElement).getPropertyValue('--hero-slide-interval'),
+      );
 
       function getStableDocumentTop(element) {
         let top = 0;
@@ -653,13 +661,14 @@
 
       function updateSlideshowState() {
         const shouldPlay =
+          heroSlideIntervalMs > 0 &&
           loadedSlideIndices().length > 1 &&
           heroIsVisible &&
           !document.hidden &&
           !reducedMotionPreference.matches;
 
         if (shouldPlay && !slideshowTimer) {
-          slideshowTimer = window.setInterval(advanceHeroSlide, 5200);
+          slideshowTimer = window.setInterval(advanceHeroSlide, heroSlideIntervalMs);
         } else if (!shouldPlay && slideshowTimer) {
           window.clearInterval(slideshowTimer);
           slideshowTimer = null;
@@ -712,11 +721,22 @@
         if (!fullSource) return;
 
         fullFlyerRequested = true;
+
+        const swapInFullFlyer = () => {
+          flyerImage.src = fullSource;
+          flyerImage.removeAttribute('data-full-src');
+        };
+
         const preloader = new Image();
         preloader.decoding = 'async';
         preloader.addEventListener('load', () => {
-          flyerImage.src = fullSource;
-          flyerImage.removeAttribute('data-full-src');
+          // Decode before swapping so the first painted frame is the finished
+          // image rather than a partially decoded one.
+          if (typeof preloader.decode === 'function') {
+            preloader.decode().then(swapInFullFlyer, swapInFullFlyer);
+          } else {
+            swapInFullFlyer();
+          }
         }, { once: true });
         preloader.addEventListener('error', () => {
           fullFlyerRequested = false;
@@ -735,10 +755,34 @@
       }
 
       flyerTriggers.forEach((trigger) => {
+        // pointerenter gives desktop a head start on hover; pointerdown is the
+        // touch equivalent and fires before click.
         trigger.addEventListener('pointerenter', requestFullFlyer, { once: true });
+        trigger.addEventListener('pointerdown', requestFullFlyer, { once: true });
         trigger.addEventListener('focus', requestFullFlyer, { once: true });
         trigger.addEventListener('click', openFlyer);
       });
+      // At ~108 KB the flyer is cheap enough to fetch as soon as the thumbnail
+      // approaches the viewport, so a tap opens it already sharp. The hero's
+      // deferred slide chain has stopped by this point (it is gated on hero
+      // visibility), so nothing is competing for bandwidth. Skipped on metered
+      // or 2G connections, where the hover/tap triggers above still cover it.
+      const connection = navigator.connection;
+      const frugalConnection = Boolean(
+        connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || '')),
+      );
+
+      if (flyerTriggers.length && !frugalConnection && 'IntersectionObserver' in window) {
+        const flyerPreloadObserver = new IntersectionObserver((entries, observer) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+
+          requestFullFlyer();
+          observer.disconnect();
+        }, { rootMargin: '300px 0px' });
+
+        flyerTriggers.forEach((trigger) => flyerPreloadObserver.observe(trigger));
+      }
+
       flyerClose?.addEventListener('click', () => flyerDialog.close());
       flyerDialog?.addEventListener('click', (event) => {
         if (event.target === flyerDialog) flyerDialog.close();
@@ -759,10 +803,16 @@
         const image = event.target.closest('img');
         if (!image) return;
 
-        if (image.closest('.social-links, .location-link, .flyer-dialog, .flyer-thumb-trigger')) return;
+        if (image.closest('.flyer-dialog, .flyer-thumb-trigger')) return;
 
         event.preventDefault();
       }, { capture: true });
+
+      /* ---------------------------------------------------------------
+         iOS Safari only applies :active once the document carries a touch
+         listener. Without this the contact buttons give no press feedback.
+      --------------------------------------------------------------- */
+      document.addEventListener('touchstart', () => {}, { passive: true });
 
       /* ---------------------------------------------------------------
          Start up

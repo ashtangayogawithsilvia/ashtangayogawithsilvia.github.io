@@ -63,7 +63,10 @@
   --white: #fffaf5;
   --line: rgba(162, 79, 57, 0.22);
   --menu-background: rgba(255, 244, 234, 0.96);
-  --max-width: 1180px;
+  /* In rem so the measure grows with the reader's text size; otherwise
+     enlarged type is squeezed into columns that never widen. 73.75rem is
+     the same 1180px at the 16px default. */
+  --max-width: 73.75rem;
   --serif: "Yeseva One", Georgia, serif;
   --sans: "Comfortaa", Arial, Helvetica, sans-serif;
   --section-title-gap: 39px;
@@ -235,9 +238,14 @@ a {
   transition: width 0.25s ease;
 }
 
-.site-nav a:hover::after,
 .site-nav a.is-active::after {
   width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover::after {
+    width: 100%;
+  }
 }
 
 .menu-toggle {
@@ -409,9 +417,19 @@ main {
     color 0.25s ease;
 }
 
-.outline-button:hover {
-  color: var(--charcoal);
-  background: var(--white);
+/* Prevent iOS long-press text-selection flash on button-like links while
+   keeping the native link context menu available. */
+.outline-button,
+.location-link {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .outline-button:hover {
+    color: var(--charcoal);
+    background: var(--white);
+  }
 }
 
 .practice-section {
@@ -440,8 +458,10 @@ main {
   transition: transform 0.9s ease;
 }
 
-.practice-image:hover img {
-  transform: scale(1.015);
+@media (hover: hover) and (pointer: fine) {
+  .practice-image:hover img {
+    transform: scale(1.015);
+  }
 }
 
 .practice-copy h2,
@@ -524,13 +544,35 @@ main {
   gap: 0.3em;
 }
 
+/* Each of these is authored as one line and must stay that way. Measured
+   against Comfortaa 400, the widest is "Im Westfeld 19, 4055 Basel" at
+   13.32em, which clears every column width the layout produces. */
+.schedule-time span,
+.schedule-venue,
+.schedule-address {
+  white-space: nowrap;
+}
+
+/* Below roughly 17.5em of viewport the widest line genuinely cannot fit at
+   the reader's own font size, so release it rather than overflow. The
+   non-breaking spaces in the markup then decide where it splits. */
+@media (max-width: 17.5em) {
+  .schedule-time span,
+  .schedule-venue,
+  .schedule-address {
+    white-space: normal;
+  }
+}
+
 .schedule-levels {
   display: block;
+  margin: 0 0 0.7em;
+  color: var(--charcoal);
   font-family: var(--sans);
   font-size: var(--schedule-text-size);
-  font-weight: inherit;
+  font-weight: 400;
   line-height: 1.35;
-  letter-spacing: inherit;
+  text-align: center;
 }
 
 .schedule-details p,
@@ -578,12 +620,40 @@ main {
   }
 }
 
-.schedule-details p:nth-child(2) {
-  transition-delay: 0.08s;
-}
+/* Desktop schedule reveal is one four-step sequence. Scrolling down:
+   levels -> left -> center -> right. Scrolling up reverses the order. */
+@media (min-width: 62.5001em) {
+  .schedule-levels.is-visible.reveal-from-bottom {
+    transition-delay: 0s;
+  }
 
-.schedule-details p:nth-child(3) {
-  transition-delay: 0.16s;
+  .schedule-details p:nth-child(1).is-visible.reveal-from-bottom {
+    transition-delay: 0.08s;
+  }
+
+  .schedule-details p:nth-child(2).is-visible.reveal-from-bottom {
+    transition-delay: 0.16s;
+  }
+
+  .schedule-details p:nth-child(3).is-visible.reveal-from-bottom {
+    transition-delay: 0.24s;
+  }
+
+  .schedule-details p:nth-child(3).is-visible.reveal-from-top {
+    transition-delay: 0s;
+  }
+
+  .schedule-details p:nth-child(2).is-visible.reveal-from-top {
+    transition-delay: 0.08s;
+  }
+
+  .schedule-details p:nth-child(1).is-visible.reveal-from-top {
+    transition-delay: 0.16s;
+  }
+
+  .schedule-levels.is-visible.reveal-from-top {
+    transition-delay: 0.24s;
+  }
 }
 
 .social-links a:nth-child(2) {
@@ -611,6 +681,7 @@ main {
     0s;
 }
 
+.schedule-levels:not(.is-visible),
 .schedule-details p:not(.is-visible) {
   transition-delay: 0s;
 }
@@ -736,53 +807,76 @@ main {
     border-color 0.25s ease;
 }
 
-.social-links a:hover,
-.social-links a:focus-visible {
+/* :active covers touch, where the fill appears on press and releases on
+   lift. :hover is confined to pointer devices further down, because on
+   touch it latches after a tap and has to be tapped away. */
+.social-links a:focus-visible,
+.social-links a:active {
   color: var(--white);
   background: var(--charcoal);
   border-color: var(--charcoal);
 }
 
-.social-links img {
+/* Two stacked pseudo-elements per link: ::before is the resting icon,
+   ::after the lit one, cross-faded. Using background images rather than
+   <img> keeps the browser's image handling (drag ghost, image context menu,
+   selection box) away from them entirely. */
+.social-links a::before,
+.social-links a::after {
+  content: "";
   grid-area: 1 / 1;
   width: 22px;
   height: 22px;
-  object-fit: contain;
-}
-
-/* Brand marks: the dark and light states are two separate official files
-   stacked in the same grid cell and cross-faded. The glyphs themselves are
-   never recoloured, filtered or masked. */
-.social-links .glyph {
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
   transition: opacity 0.25s ease;
 }
 
-.social-links .glyph-light {
+.social-links a::after {
   opacity: 0;
 }
 
-.social-links a:hover .glyph-dark,
-.social-links a:focus-visible .glyph-dark {
+.social-links a:focus-visible::before,
+.social-links a:active::before {
   opacity: 0;
 }
 
-.social-links a:hover .glyph-light,
-.social-links a:focus-visible .glyph-light {
+.social-links a:focus-visible::after,
+.social-links a:active::after {
   opacity: 1;
 }
 
-/* Generic (non-brand) icons carry no licence restrictions, so they are
-   tinted in CSS rather than shipped as two files. */
-.social-generic img,
-.location-link img {
-  filter: brightness(0) opacity(0.88);
-  transition: filter 0.25s ease;
+/* Brand marks: two official files, swapped whole. Never recoloured. */
+.social-whatsapp::before {
+  background-image: url("pic/Digital_Glyph_Black_RGB_2026.svg");
 }
 
-.social-generic:hover img,
-.social-generic:focus-visible img,
-.location-link:hover img,
-.location-link:focus-visible img {
+.social-whatsapp::after {
+  background-image: url("pic/Digital_Glyph_White_RGB_2026.svg");
+}
+
+.social-instagram::before {
+  background-image: url("pic/Instagram_Glyph_Black.svg");
+}
+
+.social-instagram::after {
+  background-image: url("pic/Instagram_Glyph_White.svg");
+}
+
+/* Generic icons carry no licence restrictions, so one file is tinted twice
+   rather than shipping a second copy. */
+.social-email::before,
+.social-email::after {
+  background-image: url("pic/email.svg");
+}
+
+.social-email::before,
+.location-link::before {
+  filter: brightness(0) invert(0);
+}
+
+.social-email::after {
   filter: brightness(0) invert(1);
 }
 
@@ -807,23 +901,69 @@ main {
     border-color 0.25s ease;
 }
 
-.location-link:hover,
-.location-link:focus-visible {
+.location-link:focus-visible,
+.location-link:active {
   color: var(--white);
   background: var(--charcoal);
   border-color: var(--charcoal);
 }
 
-.location-link img {
+.location-link::before {
+  content: "";
+  flex: none;
   width: 20px;
   height: 20px;
-  object-fit: contain;
+  background-image: url("pic/location.svg");
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: filter 0.25s ease;
+}
+
+/* invert(0) in the resting rule above is not redundant: a filter list only
+   interpolates when both sides hold the same functions in the same order,
+   so naming invert() twice is what makes this fade rather than snap. */
+.location-link:focus-visible::before,
+.location-link:active::before {
+  filter: brightness(0) invert(1);
 }
 
 .social-links a:focus-visible,
 .location-link:focus-visible {
   outline: 2px solid var(--charcoal);
   outline-offset: 4px;
+}
+
+/* A tap is usually shorter than the 0.25s fade, so the press state would
+   barely begin before it was released. Snap it on, let it fade off. */
+.social-links a:active,
+.location-link:active,
+.social-links a:active::before,
+.social-links a:active::after,
+.location-link:active::before {
+  transition-duration: 0s;
+}
+
+/* Pointer devices only, matching .schedule-highlight and .flyer-thumb-trigger. */
+@media (hover: hover) and (pointer: fine) {
+  .social-links a:hover,
+  .location-link:hover {
+    color: var(--white);
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+  }
+
+  .social-links a:hover::before {
+    opacity: 0;
+  }
+
+  .social-links a:hover::after {
+    opacity: 1;
+  }
+
+  .location-link:hover::before {
+    filter: brightness(0) invert(1);
+  }
 }
 
 footer {
@@ -1253,7 +1393,7 @@ footer {
   max-width: 94vw;
   max-height: 92vh;
   padding: 0;
-  overflow: visible;
+  overflow: hidden;
   background: transparent;
   box-shadow: 0 28px 90px rgba(59, 41, 37, 0.34);
 }
@@ -1274,18 +1414,31 @@ footer {
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.flyer-dialog-close:hover {
-  background: rgba(59, 41, 37, 0.88);
-  border-color: var(--white);
+@media (hover: hover) and (pointer: fine) {
+  .flyer-dialog-close:hover {
+    background: rgba(59, 41, 37, 0.88);
+    border-color: var(--white);
+  }
 }
 
+/* The box is derived from the flyer's aspect ratio, not from whichever
+   source happens to be loaded, so swapping the placeholder for the full
+   image cannot resize the dialog. */
 .flyer-dialog-image {
   display: block;
-  width: auto;
+  width: min(94vw, calc(92vh * 900 / 1274));
   height: auto;
-  max-width: 94vw;
-  max-height: 92vh;
+  aspect-ratio: 900 / 1274;
   object-fit: contain;
+  transition: filter 0.45s ease, transform 0.45s ease;
+}
+
+/* data-full-src is removed the moment the real image is swapped in, so it
+   doubles as a "still showing the placeholder" flag. Blurring it makes the
+   upscaled thumbnail read as deliberate rather than broken. */
+.flyer-dialog-image[data-full-src] {
+  filter: blur(5px);
+  transform: scale(1.04);
 }
 
 .flyer-dialog-close:focus-visible,

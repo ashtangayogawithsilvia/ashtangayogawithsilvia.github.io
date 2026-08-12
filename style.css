@@ -575,6 +575,16 @@ main {
   text-align: center;
 }
 
+.schedule-price {
+  margin: 30px 0 0;
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: var(--schedule-text-size);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+}
+
 .schedule-details p,
 .schedule-details a,
 .schedule-details span,
@@ -605,9 +615,6 @@ main {
   display: block;
 }
 
-.schedule-venue em {
-  font-style: italic;
-}
 
 .schedule-highlight:focus-visible {
   outline: 2px solid var(--terracotta);
@@ -620,8 +627,10 @@ main {
   }
 }
 
-/* Desktop schedule reveal is one four-step sequence. Scrolling down:
-   levels -> left -> center -> right. Scrolling up reverses the order. */
+/* Desktop class information is one five-step reveal sequence. Scrolling down:
+   levels -> left -> center -> right -> price. Scrolling up reverses the order.
+   The flyer is deliberately not part of this sequence; it uses the normal
+   position-based [data-reveal] behavior on its own. */
 @media (min-width: 62.5001em) {
   .schedule-levels.is-visible.reveal-from-bottom {
     transition-delay: 0s;
@@ -639,20 +648,28 @@ main {
     transition-delay: 0.24s;
   }
 
-  .schedule-details p:nth-child(3).is-visible.reveal-from-top {
+  .schedule-price.is-visible.reveal-from-bottom {
+    transition-delay: 0.32s;
+  }
+
+  .schedule-price.is-visible.reveal-from-top {
     transition-delay: 0s;
   }
 
-  .schedule-details p:nth-child(2).is-visible.reveal-from-top {
+  .schedule-details p:nth-child(3).is-visible.reveal-from-top {
     transition-delay: 0.08s;
   }
 
-  .schedule-details p:nth-child(1).is-visible.reveal-from-top {
+  .schedule-details p:nth-child(2).is-visible.reveal-from-top {
     transition-delay: 0.16s;
   }
 
-  .schedule-levels.is-visible.reveal-from-top {
+  .schedule-details p:nth-child(1).is-visible.reveal-from-top {
     transition-delay: 0.24s;
+  }
+
+  .schedule-levels.is-visible.reveal-from-top {
+    transition-delay: 0.32s;
   }
 }
 
@@ -682,7 +699,9 @@ main {
 }
 
 .schedule-levels:not(.is-visible),
-.schedule-details p:not(.is-visible) {
+.schedule-details p:not(.is-visible),
+.schedule-price:not(.is-visible),
+.flyer-thumb-row:not(.is-visible) {
   transition-delay: 0s;
 }
 
@@ -1457,7 +1476,7 @@ footer {
 /* Variant: centered full-flyer thumbnail */
 
 .flyer-thumb-row {
-  margin-top: 44px;
+  margin-top: 30px;
   display: flex;
   justify-content: center;
   align-items: center;

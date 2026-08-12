@@ -103,22 +103,26 @@
       <div class="schedule-copy section-shell">
         <h2 data-reveal>Classes</h2>
 
-        <p class="schedule-levels" data-reveal data-reveal-target=".schedule-details">All levels welcome!</p>
+        <div class="schedule-info-group">
+          <p class="schedule-levels" data-reveal data-reveal-target=".schedule-info-group">All levels welcome!</p>
 
-        <div class="schedule-details">
-          <p class="schedule-time" data-reveal data-reveal-target=".schedule-details">
-            <span>Starting&nbsp;September 2026:</span>
-            <span>Tuesday 07:00–08:15</span>
-          </p>
-          <p class="schedule-location" data-reveal data-reveal-target=".schedule-details">
-            <a class="schedule-highlight schedule-location-link" href="https://maps.app.goo.gl/HZg1mu7qRAue2WJt5" target="_blank" rel="noopener noreferrer">
-              <span class="schedule-venue" lang="de"><em>Wege&nbsp;zu&nbsp;Dir&nbsp;Selbst</em></span>
-              <span class="schedule-address" lang="de">Im&nbsp;Westfeld&nbsp;19, 4055&nbsp;Basel</span>
-            </a>
-          </p>
-          <p class="schedule-invitation" data-reveal data-reveal-target=".schedule-details">
-            <a class="schedule-highlight" href="#contact">Come and try it out — your first lesson is free!</a>
-          </p>
+          <div class="schedule-details">
+            <p class="schedule-time" data-reveal data-reveal-target=".schedule-info-group">
+              <span>Starting&nbsp;September 2026:</span>
+              <span>Tuesday 07:00–08:15</span>
+            </p>
+            <p class="schedule-location" data-reveal data-reveal-target=".schedule-info-group">
+              <a class="schedule-highlight schedule-location-link" href="https://maps.app.goo.gl/HZg1mu7qRAue2WJt5" target="_blank" rel="noopener noreferrer">
+                <span class="schedule-venue" lang="de">Wege&nbsp;zu&nbsp;Dir&nbsp;Selbst</span>
+                <span class="schedule-address" lang="de">Im&nbsp;Westfeld&nbsp;19, 4055&nbsp;Basel</span>
+              </a>
+            </p>
+            <p class="schedule-invitation" data-reveal data-reveal-target=".schedule-info-group">
+              <a class="schedule-highlight" href="#contact">Come and try it out — your first lesson is free!</a>
+            </p>
+          </div>
+
+          <p class="schedule-price" data-reveal data-reveal-target=".schedule-info-group">Single class · CHF 25</p>
         </div>
 
         <div class="flyer-thumb-row" data-reveal>
@@ -329,6 +333,15 @@
 
       function getRevealMeasurementTarget(item) {
         if (isPhoneScheduleItem(item)) return item;
+
+        // On the stacked layout, the price reveals when its own position is
+        // reached. The flyer is always independent and already measures itself.
+        if (
+          scheduleStackedLayout.matches &&
+          item.matches('.schedule-price[data-reveal]')
+        ) {
+          return item;
+        }
 
         if (
           sectionPhoneLayout.matches &&

@@ -1295,12 +1295,27 @@ footer {
     transition-delay: 0s !important;
   }
 
-  .schedule-details p + p {
+  /* In the stacked Classes layout, every content block is separated by the
+     same short divider: levels | time | location | invitation | price | flyer. */
+  .schedule-levels {
+    margin-bottom: 0;
+    padding-bottom: 20px;
+  }
+
+  .schedule-details p,
+  .schedule-price,
+  .flyer-thumb-row {
     position: relative;
+  }
+
+  .schedule-details p + p {
     border-left: 0;
   }
 
-  .schedule-details p + p::before {
+  .schedule-details p:first-child::before,
+  .schedule-details p + p::before,
+  .schedule-price::before,
+  .flyer-thumb-row::before {
     content: "";
     position: absolute;
     top: 0;
@@ -1309,6 +1324,18 @@ footer {
     height: 1px;
     background: var(--line);
     transform: translateX(-50%);
+  }
+
+  .schedule-price {
+    margin-top: 0;
+    padding: 20px 0;
+  }
+
+  /* Use the same vertical rhythm around the price-to-flyer divider as the
+     dividers between the stacked schedule items above. */
+  .flyer-thumb-row {
+    margin-top: 0;
+    padding: 20px 16px 0;
   }
 }
 
@@ -1527,28 +1554,45 @@ footer {
 }
 
 @media (max-width: 38.75em) {
-  .flyer-thumb-row {
-    position: relative;
-    margin-top: 0;
-    padding: 34px 16px 0;
-  }
-
-  .flyer-thumb-row::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 25%;
-    height: 1px;
-    background: var(--line);
-    transform: translateX(-50%);
-  }
-
   .flyer-thumb-trigger {
     gap: 12px;
   }
 
   .flyer-thumb-trigger img {
     width: 108px;
+  }
+}
+
+/* Keep the stacked Classes dividers on one consistent vertical rhythm.
+   This block intentionally comes after the base flyer styles so their
+   desktop margin cannot override the stacked layout. */
+@media (max-width: 62.5em) {
+  .schedule-levels {
+    padding-bottom: 20px;
+  }
+
+  .schedule-details p,
+  .schedule-price {
+    padding-block: 20px;
+  }
+
+  .flyer-thumb-row {
+    margin-top: 0;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 38.75em) {
+  .schedule-levels {
+    padding-bottom: 22px;
+  }
+
+  .schedule-details p,
+  .schedule-price {
+    padding-block: 22px;
+  }
+
+  .flyer-thumb-row {
+    padding-top: 22px;
   }
 }

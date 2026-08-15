@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="ASHTANGA YOGA with Silvia" />
   <title>ASHTANGA YOGA with Silvia</title>
 
@@ -23,9 +23,12 @@
   <header class="site-header" id="site-header">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <a class="brand" href="#home" aria-label="Ashtanga Yoga with Silvia — home">
-      <span class="brand-name">Ashtanga Yoga</span>&nbsp;with Silvia
-    </a>
+    <div class="brand-cluster">
+      <a class="brand" href="#home" aria-label="Ashtanga Yoga with Silvia — home">
+        <span class="brand-name">Ashtanga Yoga</span>&nbsp;with Silvia
+      </a>
+      <a class="header-instagram" href="https://www.instagram.com/silvia.ashtangayoga/" target="_blank" rel="noopener noreferrer" aria-label="Visit Silvia Ashtanga yoga on Instagram"></a>
+    </div>
 
     <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
       <span></span>
@@ -188,9 +191,33 @@
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 ASHTANGA YOGA with Silvia. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>&copy; 2026 ASHTANGA YOGA with Silvia. All rights reserved.</p>
+      <button class="privacy-trigger" type="button" data-open-privacy>Privacy Notice</button>
+    </div>
   </footer>
+
+  <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="privacy-dialog-panel">
+      <button class="flyer-dialog-close" type="button" data-close-privacy aria-label="Close privacy notice">&times;</button>
+      <h2 id="privacy-title">Privacy Notice</h2>
+      <p>This website does not use tracking cookies, analytics cookies, or marketing pixels.</p>
+      <div class="privacy-divider" aria-hidden="true"></div>
+      <section class="privacy-technical" aria-labelledby="privacy-technical-title">
+        <h3 id="privacy-technical-title">Technical Logs &amp; Performance</h3>
+        <p>When you visit this website, technical connection data, including your IP address, may be processed by the service providers used to host, secure and deliver the website.</p>
+        <p>The website is hosted using GitHub Pages, which logs visitors' IP addresses for security purposes. Cloudflare Web Analytics is used to measure aggregated visitor statistics, such as the number of page views, the referring website, the approximate country and the browser type, as well as website loading and technical performance. It operates without tracking cookies and is not used to create personal user profiles.</p>
+        <p>These providers may process data outside Switzerland, including in the United States. They provide safeguards for international data transfers, including recognised data-transfer frameworks and contractual protections.</p>
+      </section>
+      <div class="privacy-divider" aria-hidden="true"></div>
+      <section class="privacy-contact" aria-labelledby="privacy-contact-title">
+        <h3 id="privacy-contact-title">Contact</h3>
+        <p>This website is operated by ASHTANGA YOGA with Silvia (ashtangayoga.withsilvia@gmail.com).</p>
+        <p>If you contact me by email, WhatsApp or Instagram, the information you provide, such as your name, contact details and message, will be processed for the purpose of responding to your enquiry and, where applicable, organising your participation in classes.</p>
+      </section>
+    </div>
+  </dialog>
 
   <dialog class="flyer-dialog" id="flyer-dialog" aria-label="Class flyer">
     <div class="flyer-dialog-panel">
@@ -213,10 +240,15 @@
       const homeSection = document.querySelector('#home');
       const heroSection = document.querySelector('.hero');
       const mainRegion = document.querySelector('#main');
-      const compactNavigation = window.matchMedia('(max-width: 57.5em)');
+      const privacyDialog = document.querySelector('#privacy-dialog');
+      const privacyTriggers = document.querySelectorAll('[data-open-privacy]');
+      const privacyClose = privacyDialog?.querySelector('[data-close-privacy]');
+      const privacyPanel = privacyDialog?.querySelector('.privacy-dialog-panel');
+      const privacyPhoneLayout = window.matchMedia('(max-width: 38.75em), (pointer: coarse) and (orientation: landscape) and (max-height: 38.75em)');
+      const compactNavigation = window.matchMedia('(max-width: 57.5em), (pointer: coarse) and (orientation: landscape) and (max-height: 47.5em)');
       // Matches the schedule stacking breakpoint in style.css.
-      const scheduleStackedLayout = window.matchMedia('(max-width: 62.5em)');
-      const sectionPhoneLayout = window.matchMedia('(max-width: 47.5em)');
+      const scheduleStackedLayout = window.matchMedia('(max-width: 62.5em), (pointer: coarse) and (orientation: landscape) and (max-height: 47.5em)');
+      const sectionPhoneLayout = window.matchMedia('(max-width: 47.5em), (pointer: coarse) and (orientation: landscape) and (max-height: 47.5em)');
       const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       // The slideshow cadence is defined once in CSS because the same value also
@@ -718,6 +750,122 @@
           window.setTimeout(scheduleLoading, 500);
         }
       }, { once: true });
+
+      /* ---------------------------------------------------------------
+         Privacy notice dialog
+      --------------------------------------------------------------- */
+      function fitPrivacyNoticeText() {
+        if (!privacyDialog || !privacyPanel) return;
+
+        const fitProperties = [
+          '--privacy-body-size',
+          '--privacy-heading-size',
+          '--privacy-title-gap',
+          '--privacy-subtitle-gap',
+          '--privacy-divider-gap',
+          '--privacy-panel-pad-top',
+          '--privacy-panel-pad-bottom',
+        ];
+
+        fitProperties.forEach((property) => privacyDialog.style.removeProperty(property));
+        if (!privacyDialog.open) return;
+
+        // Keep the modal footprint unchanged on both desktop and phone. If the
+        // full notice would exceed its existing max-height, proportionally tighten
+        // typography and vertical rhythm until everything is visible at once.
+        const isPhone = privacyPhoneLayout.matches;
+        const rootFontSize = Number.parseFloat(
+          getComputedStyle(document.documentElement).fontSize,
+        ) || 16;
+        const title = privacyDialog.querySelector('#privacy-title');
+        const naturalHeadingSize = Number.parseFloat(
+          title ? getComputedStyle(title).fontSize : '',
+        ) || rootFontSize * 1.35;
+        const naturalBodySize = Number.parseFloat(
+          getComputedStyle(privacyPanel.querySelector('p') || privacyPanel).fontSize,
+        ) || rootFontSize;
+        const subtitle = privacyPanel.querySelector('h3');
+        const divider = privacyPanel.querySelector('.privacy-divider');
+        const panelStyle = getComputedStyle(privacyPanel);
+        const titleStyle = title ? getComputedStyle(title) : null;
+        const subtitleStyle = subtitle ? getComputedStyle(subtitle) : null;
+        const dividerStyle = divider ? getComputedStyle(divider) : null;
+        const base = {
+          titleGap: Number.parseFloat(titleStyle?.marginBottom) || (isPhone ? 16 : 24),
+          subtitleGap: Number.parseFloat(subtitleStyle?.marginBottom) || (isPhone ? 10 : 14),
+          dividerGap: Number.parseFloat(dividerStyle?.marginTop) || (isPhone ? 15 : 26),
+          padTop: Number.parseFloat(panelStyle.paddingTop) || (isPhone ? 28 : 46),
+          padBottom: Number.parseFloat(panelStyle.paddingBottom) || (isPhone ? 24 : 46),
+        };
+
+        const applyScale = (scale) => {
+          privacyDialog.style.setProperty('--privacy-body-size', `${(naturalBodySize * scale).toFixed(2)}px`);
+          privacyDialog.style.setProperty('--privacy-heading-size', `${(naturalHeadingSize * scale).toFixed(2)}px`);
+          privacyDialog.style.setProperty('--privacy-title-gap', `${(base.titleGap * scale).toFixed(2)}px`);
+          privacyDialog.style.setProperty('--privacy-subtitle-gap', `${(base.subtitleGap * scale).toFixed(2)}px`);
+          privacyDialog.style.setProperty('--privacy-divider-gap', `${(base.dividerGap * scale).toFixed(2)}px`);
+          privacyDialog.style.setProperty('--privacy-panel-pad-top', `${Math.max(isPhone ? 19 : 22, base.padTop * scale).toFixed(2)}px`);
+          privacyDialog.style.setProperty('--privacy-panel-pad-bottom', `${Math.max(isPhone ? 14 : 20, base.padBottom * scale).toFixed(2)}px`);
+          return privacyPanel.scrollHeight <= privacyPanel.clientHeight + 1;
+        };
+
+        if (applyScale(1)) return;
+
+        let low = isPhone ? 0.20 : 0.55;
+        let high = 1;
+
+        // Binary search keeps the largest readable text size that fits the modal
+        // without introducing an internal scrollbar.
+        for (let index = 0; index < 12; index += 1) {
+          const midpoint = (low + high) / 2;
+          if (applyScale(midpoint)) {
+            low = midpoint;
+          } else {
+            high = midpoint;
+          }
+        }
+
+        applyScale(low);
+      }
+
+      function schedulePrivacyNoticeFit() {
+        if (!privacyDialog?.open) return;
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(fitPrivacyNoticeText);
+        });
+      }
+
+      function openPrivacyNotice() {
+        if (!privacyDialog) return;
+
+        if (typeof privacyDialog.showModal === 'function') {
+          privacyDialog.showModal();
+        } else {
+          privacyDialog.setAttribute('open', '');
+        }
+
+        schedulePrivacyNoticeFit();
+      }
+
+      function closePrivacyNotice() {
+        if (!privacyDialog) return;
+
+        if (typeof privacyDialog.close === 'function') {
+          privacyDialog.close();
+        } else {
+          privacyDialog.removeAttribute('open');
+        }
+      }
+
+      privacyTriggers.forEach((trigger) => trigger.addEventListener('click', openPrivacyNotice));
+      privacyClose?.addEventListener('click', closePrivacyNotice);
+      privacyDialog?.addEventListener('click', (event) => {
+        if (event.target === privacyDialog) closePrivacyNotice();
+      });
+      privacyPhoneLayout.addEventListener?.('change', schedulePrivacyNoticeFit);
+      window.addEventListener('resize', schedulePrivacyNoticeFit);
+      window.addEventListener('orientationchange', schedulePrivacyNoticeFit);
+      window.visualViewport?.addEventListener('resize', schedulePrivacyNoticeFit);
 
       /* ---------------------------------------------------------------
          Flyer lightbox

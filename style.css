@@ -99,6 +99,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -128,9 +130,11 @@ a {
 }
 
 .brand:focus-visible,
+.header-instagram:focus-visible,
 .site-nav a:focus-visible,
 .menu-toggle:focus-visible,
-.outline-button:focus-visible {
+.outline-button:focus-visible,
+.privacy-trigger:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -147,7 +151,10 @@ a {
   z-index: 100;
   width: 100%;
   height: var(--header-height);
-  padding: 0 var(--header-pad);
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: max(var(--header-pad), env(safe-area-inset-left));
+  padding-right: max(var(--header-pad), env(safe-area-inset-right));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -167,7 +174,7 @@ a {
 .skip-link {
   position: absolute;
   top: 50%;
-  left: var(--header-pad);
+  left: max(var(--header-pad), env(safe-area-inset-left));
   z-index: 110;
   padding: 7px 16px;
   color: var(--charcoal);
@@ -211,6 +218,60 @@ a {
 
 .brand-name {
   text-transform: uppercase;
+}
+
+.brand-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.header-instagram {
+  position: relative;
+  top: -1px;
+  flex: none;
+  width: 15.3px;
+  height: 15.3px;
+  display: block;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.header-instagram::before,
+.header-instagram::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: opacity 0.35s ease;
+}
+
+.header-instagram::before {
+  background-image: url("pic/Instagram_Glyph_White.svg");
+  opacity: 1;
+}
+
+.header-instagram::after {
+  background-image: url("pic/Instagram_Glyph_Black.svg");
+  opacity: 0;
+}
+
+.site-header.is-scrolled .header-instagram::before,
+.site-header.is-menu-open .header-instagram::before {
+  opacity: 0;
+}
+
+.site-header.is-scrolled .header-instagram::after,
+.site-header.is-menu-open .header-instagram::after {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-instagram:hover {
+    opacity: 0.68;
+  }
 }
 
 .site-nav {
@@ -985,13 +1046,46 @@ main {
   }
 }
 
-footer {
-  padding: 27px 24px;
+.site-footer {
+  height: var(--header-height);
+  padding: 0 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   color: var(--footer-text);
   background: var(--ivory-deep);
   text-align: center;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
+  font-family: var(--sans);
+  font-size: clamp(0.5rem, 1.7vw, 0.75rem);
+  line-height: 1.15;
+  letter-spacing: 0.035em;
+}
+
+.footer-content {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 10px;
+}
+
+.privacy-trigger {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .privacy-trigger:hover {
+    color: var(--charcoal);
+  }
 }
 
 [data-reveal] {
@@ -1023,7 +1117,8 @@ footer {
   display: none;
 }
 
-@media (max-width: 57.5em) {
+@media (max-width: 57.5em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 47.5em) {
   .menu-toggle {
     display: block;
   }
@@ -1155,7 +1250,8 @@ footer {
   }
 }
 
-@media (max-width: 47.5em) {
+@media (max-width: 47.5em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 47.5em) {
   :root {
     --section-title-gap: 38px;
     --primary-title-size: clamp(2.375rem, 10vw, 2.75rem);
@@ -1285,7 +1381,8 @@ footer {
 /* Below this width three columns cannot hold "Im Westfeld 19, 4055 Basel"
    on one line, so the schedule stacks instead of wrapping mid-address.
    Kept in sync with scheduleStackedLayout in index.html. */
-@media (max-width: 62.5em) {
+@media (max-width: 62.5em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 47.5em) {
   .schedule-details {
     grid-template-columns: 1fr;
   }
@@ -1339,7 +1436,8 @@ footer {
   }
 }
 
-@media (max-width: 38.75em) {
+@media (max-width: 38.75em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 38.75em) {
   :root {
     --header-pad: 16px;
   }
@@ -1411,6 +1509,107 @@ footer {
 }
 
 
+/* Privacy notice */
+.privacy-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(90vw, 42rem);
+  max-height: min(86vh, 44rem);
+  max-height: min(86dvh, 44rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--charcoal);
+  background: transparent;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+}
+
+.privacy-dialog::backdrop {
+  background: rgba(59, 41, 37, 0.44);
+  -webkit-backdrop-filter: blur(10px) saturate(0.86);
+  backdrop-filter: blur(10px) saturate(0.86);
+}
+
+.privacy-dialog-panel {
+  position: relative;
+  max-height: min(86vh, 44rem);
+  max-height: min(86dvh, 44rem);
+  padding:
+    var(--privacy-panel-pad-top, clamp(32px, 5vw, 46px))
+    clamp(24px, 5.5vw, 48px)
+    var(--privacy-panel-pad-bottom, clamp(32px, 5vw, 46px));
+  overflow: hidden;
+  color: var(--charcoal);
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  box-shadow: 0 28px 90px rgba(59, 41, 37, 0.26);
+  text-align: center;
+}
+
+.privacy-dialog h2,
+.privacy-dialog h3 {
+  font-family: var(--serif);
+  font-size: var(--privacy-heading-size, clamp(1.35rem, 3.5vw, 1.75rem));
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.014em;
+}
+
+.privacy-dialog h2 {
+  margin: 0 36px var(--privacy-title-gap, 24px);
+}
+
+.privacy-dialog h3 {
+  margin-bottom: var(--privacy-subtitle-gap, 14px);
+}
+
+.privacy-dialog p {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: var(--privacy-body-size, var(--body-text-size));
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.privacy-divider {
+  width: 25%;
+  height: 1px;
+  margin: var(--privacy-divider-gap, 26px) auto;
+  background: var(--line);
+}
+
+/* Treat a short coarse-pointer landscape viewport as a phone too. Rotating a
+   phone should not silently switch the page back to desktop-sized controls. */
+@media (max-width: 38.75em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 38.75em) {
+  .privacy-dialog {
+    width: min(calc(100vw - 40px), 42rem);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .privacy-dialog-panel {
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    padding:
+      var(--privacy-panel-pad-top, 34px)
+      22px
+      var(--privacy-panel-pad-bottom, 30px);
+  }
+
+  .privacy-dialog h2 {
+    margin-bottom: var(--privacy-title-gap, 22px);
+  }
+
+  .privacy-divider {
+    margin-block: var(--privacy-divider-gap, 22px);
+  }
+}
+
 /* Shared flyer lightbox */
 .flyer-dialog {
   position: fixed;
@@ -1449,15 +1648,44 @@ footer {
   top: 10px;
   left: 10px;
   z-index: 2;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 31px;
+  height: 31px;
+  padding: 0;
   border: 1px solid rgba(255, 250, 245, 0.82);
   border-radius: 50%;
+  display: grid;
+  place-items: center;
   color: var(--white);
   background: rgba(59, 41, 37, 0.62);
-  font: 300 1.6875rem/1 Arial, sans-serif;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+  font-size: 0;
+  line-height: 1;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Draw the close mark instead of using a font glyph. Two crossing strokes are
+   mathematically centered, so the X does not inherit a font's optical offset. */
+.flyer-dialog-close::before,
+.flyer-dialog-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: center;
+}
+
+.flyer-dialog-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.flyer-dialog-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1493,10 +1721,37 @@ footer {
   outline-offset: 4px;
 }
 
-@media (max-width: 38.75em) {
+@media (max-width: 38.75em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 38.75em) {
+  /* Same visual treatment as desktop, only smaller. Whole-pixel dimensions
+     keep the circular edge and the two X strokes centered symmetrically. */
   .flyer-dialog-close {
     top: 8px;
     left: 8px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid rgba(255, 250, 245, 0.82);
+    border-radius: 50%;
+    color: var(--white);
+    background: rgba(59, 41, 37, 0.62);
+    box-shadow: none;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .flyer-dialog-close::before,
+  .flyer-dialog-close::after {
+    width: 11px;
+    height: 1px;
+  }
+
+  /* iOS may mark the first dialog control as focus-visible on opening, which
+     otherwise draws a second circle around the actual close button. Touch
+     users get the same single-circle appearance as desktop mouse users. */
+  .flyer-dialog-close:focus-visible {
+    outline: 0;
   }
 }
 
@@ -1553,7 +1808,8 @@ footer {
   }
 }
 
-@media (max-width: 38.75em) {
+@media (max-width: 38.75em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 38.75em) {
   .flyer-thumb-trigger {
     gap: 12px;
   }
@@ -1566,7 +1822,8 @@ footer {
 /* Keep the stacked Classes dividers on one consistent vertical rhythm.
    This block intentionally comes after the base flyer styles so their
    desktop margin cannot override the stacked layout. */
-@media (max-width: 62.5em) {
+@media (max-width: 62.5em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 47.5em) {
   .schedule-levels {
     padding-bottom: 20px;
   }
@@ -1582,7 +1839,8 @@ footer {
   }
 }
 
-@media (max-width: 38.75em) {
+@media (max-width: 38.75em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 38.75em) {
   .schedule-levels {
     padding-bottom: 22px;
   }
@@ -1594,5 +1852,70 @@ footer {
 
   .flyer-thumb-row {
     padding-top: 22px;
+  }
+}
+
+/* Phone landscape: keep heading scale tied to the short viewport rather than
+   the much wider landscape width. Body copy remains at its normal size. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 38.75em) {
+  :root {
+    --section-title-gap: 28px;
+    --primary-title-size: clamp(2rem, 8vh, 2.375rem);
+    --secondary-title-size: clamp(1.25rem, 5.5vh, 1.5rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 10vh, 2.75rem);
+  }
+
+  .hero-content {
+    padding-top: 62px;
+    padding-bottom: 42px;
+  }
+
+  .hero-body {
+    margin-top: 22px;
+  }
+}
+
+
+/* iPhone landscape safe areas. viewport-fit=cover lets section backgrounds fill
+   the full screen; these paddings keep interactive/text content clear of the
+   notch and rounded corners without recreating white browser gutters. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 38.75em) {
+  .hero-content {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .practice-layout,
+  .about-layout {
+    padding-left: max(22px, env(safe-area-inset-left));
+    padding-right: max(22px, env(safe-area-inset-right));
+  }
+
+  .schedule-copy,
+  .contact-layout,
+  .contact-heading {
+    width: min(
+      calc(100% - 30px - env(safe-area-inset-left) - env(safe-area-inset-right)),
+      var(--max-width)
+    );
+  }
+
+  .privacy-dialog {
+    width: min(
+      calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)),
+      42rem
+    );
+  }
+
+  .flyer-dialog {
+    max-width: calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+
+  .flyer-dialog-panel,
+  .flyer-dialog-image {
+    max-width: calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));
   }
 }

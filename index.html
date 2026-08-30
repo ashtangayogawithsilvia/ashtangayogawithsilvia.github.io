@@ -17,6 +17,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="fonts/Comfortaa-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/YesevaOne-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="pic/pic_6.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -47,12 +48,12 @@
   <main id="main" tabindex="-1">
     <section id="home" class="hero">
       <div class="hero-slides" aria-hidden="true">
-        <img draggable="false" class="hero-slide is-current" src="pic/pic_6.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" />
-        <img draggable="false" class="hero-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="pic/pic_1.webp" alt="" width="1920" height="1080" decoding="async" />
-        <img draggable="false" class="hero-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="pic/pic_2.webp" alt="" width="1920" height="1080" decoding="async" />
-        <img draggable="false" class="hero-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="pic/pic_4.webp" alt="" width="1920" height="1080" decoding="async" />
-        <img draggable="false" class="hero-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="pic/pic_5.webp" alt="" width="1920" height="1080" decoding="async" />
-        <img draggable="false" class="hero-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="pic/pic_7.webp" alt="" width="1920" height="1080" decoding="async" />
+        <!-- The first slide stays a real image so it can be discovered and painted
+             immediately as the page's LCP element. Later autoplay slides are drawn
+             onto canvases, preventing them from replacing the initial LCP candidate. -->
+        <img draggable="false" class="hero-slide hero-slide-base is-current" src="pic/pic_6.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" />
+        <canvas class="hero-slide hero-canvas" data-hero-canvas></canvas>
+        <canvas class="hero-slide hero-canvas" data-hero-canvas></canvas>
       </div>
       <div class="hero-overlay"></div>
 
@@ -636,78 +637,156 @@
 
       /* ---------------------------------------------------------------
          Hero slideshow
-         Deferred slides ship a 1x1 transparent placeholder so the markup
-         stays valid; naturalWidth > 1 keeps that placeholder from ever
-         being treated as a real slide.
+
+         The first photograph remains a normal <img> so the browser can discover
+         it immediately and use it for LCP. Autoplaying photographs are decoded
+         into Image objects and painted onto two alternating <canvas> layers.
+         Canvas content is not an image LCP candidate, so the carousel can keep
+         autoplaying without a later slide turning a fast initial paint into a
+         7-second LCP.
       --------------------------------------------------------------- */
-      const slides = [...document.querySelectorAll('.hero-slide')];
-      const deferredSlides = slides.filter((slide) => slide.dataset.src);
+      const heroBaseSlide = document.querySelector('.hero-slide-base');
+      const heroCanvases = [...document.querySelectorAll('[data-hero-canvas]')];
+      const heroSlideSources = [
+        'pic/pic_6.webp',
+        'pic/pic_1.webp',
+        'pic/pic_2.webp',
+        'pic/pic_4.webp',
+        'pic/pic_5.webp',
+        'pic/pic_7.webp',
+      ];
+      const deferredHeroSources = heroSlideSources.slice(1);
+      const loadedHeroImages = new Map();
       let currentSlide = 0;
+      let activeHeroCanvas = -1;
       let slideshowTimer = null;
       let heroIsVisible = true;
       let deferredSlideIndex = 0;
       let deferredSlideLoading = false;
       let deferredLoadingEnabled = false;
+      let heroCanvasResizeFrame = null;
 
-      function isSlideReady(slide) {
-        return !slide.dataset.src && slide.complete && slide.naturalWidth > 1;
-      }
-
-      function loadedSlideIndices() {
-        return slides
-          .map((slide, index) => ({ slide, index }))
-          .filter(({ slide }) => isSlideReady(slide))
+      function loadedHeroSlideIndices() {
+        return heroSlideSources
+          .map((source, index) => ({ source, index }))
+          .filter(({ source, index }) => index === 0 || loadedHeroImages.has(source))
           .map(({ index }) => index);
       }
 
+      function drawHeroImage(canvas, image) {
+        if (!canvas || !image || !heroSection) return;
+
+        const width = Math.max(1, heroSection.clientWidth);
+        const height = Math.max(1, heroSection.clientHeight);
+        // Capping DPR avoids turning a decorative full-screen crossfade into a
+        // multi-megapixel GPU allocation on very dense mobile displays.
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const pixelWidth = Math.max(1, Math.round(width * pixelRatio));
+        const pixelHeight = Math.max(1, Math.round(height * pixelRatio));
+
+        if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+          canvas.width = pixelWidth;
+          canvas.height = pixelHeight;
+        }
+
+        const context = canvas.getContext('2d', { alpha: false });
+        if (!context) return;
+
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        context.clearRect(0, 0, width, height);
+
+        const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+        const drawnWidth = image.naturalWidth * scale;
+        const drawnHeight = image.naturalHeight * scale;
+        const x = (width - drawnWidth) / 2;
+        const y = (height - drawnHeight) / 2;
+        context.drawImage(image, x, y, drawnWidth, drawnHeight);
+      }
+
+      function showHeroSlide(index) {
+        if (!heroBaseSlide || heroCanvases.length < 2) return;
+
+        if (index === 0) {
+          heroCanvases.forEach((canvas) => canvas.classList.remove('is-current'));
+          heroBaseSlide.classList.add('is-current');
+          activeHeroCanvas = -1;
+          currentSlide = 0;
+          return;
+        }
+
+        const source = heroSlideSources[index];
+        const image = loadedHeroImages.get(source);
+        if (!image) return;
+
+        const nextCanvasIndex = activeHeroCanvas === 0 ? 1 : 0;
+        const nextCanvas = heroCanvases[nextCanvasIndex];
+        const previousCanvas = activeHeroCanvas >= 0 ? heroCanvases[activeHeroCanvas] : null;
+
+        drawHeroImage(nextCanvas, image);
+        nextCanvas.classList.remove('is-current');
+        // Ensure the hidden state is committed before starting the opacity/zoom
+        // transition, even when a canvas is being reused later in the loop.
+        void nextCanvas.offsetWidth;
+
+        heroBaseSlide.classList.remove('is-current');
+        previousCanvas?.classList.remove('is-current');
+        nextCanvas.classList.add('is-current');
+
+        activeHeroCanvas = nextCanvasIndex;
+        currentSlide = index;
+      }
+
       function advanceHeroSlide() {
-        const loaded = loadedSlideIndices();
+        const loaded = loadedHeroSlideIndices();
         if (loaded.length < 2) return;
 
         const currentPosition = loaded.indexOf(currentSlide);
         const nextPosition = currentPosition >= 0
           ? (currentPosition + 1) % loaded.length
           : 0;
-        const nextSlide = loaded[nextPosition];
-
-        slides[currentSlide]?.classList.remove('is-current');
-        currentSlide = nextSlide;
-        slides[currentSlide]?.classList.add('is-current');
+        showHeroSlide(loaded[nextPosition]);
       }
 
       function loadNextDeferredHeroSlide() {
         if (
           !deferredLoadingEnabled ||
           deferredSlideLoading ||
-          deferredSlideIndex >= deferredSlides.length ||
+          deferredSlideIndex >= deferredHeroSources.length ||
           !heroIsVisible ||
           document.hidden
         ) return;
 
-        const slide = deferredSlides[deferredSlideIndex];
+        const source = deferredHeroSources[deferredSlideIndex];
         deferredSlideIndex += 1;
         deferredSlideLoading = true;
 
-        const finish = () => {
+        const image = new Image();
+        image.decoding = 'async';
+
+        const finish = (loaded) => {
           deferredSlideLoading = false;
+          if (loaded) loadedHeroImages.set(source, image);
           updateSlideshowState();
           if (heroIsVisible && !document.hidden) {
             window.setTimeout(loadNextDeferredHeroSlide, 120);
           }
         };
 
-        slide.addEventListener('load', finish, { once: true });
-        slide.addEventListener('error', finish, { once: true });
-
-        const source = slide.dataset.src;
-        slide.removeAttribute('data-src');
-        slide.src = source;
+        image.addEventListener('load', () => {
+          if (typeof image.decode === 'function') {
+            image.decode().then(() => finish(true), () => finish(true));
+          } else {
+            finish(true);
+          }
+        }, { once: true });
+        image.addEventListener('error', () => finish(false), { once: true });
+        image.src = source;
       }
 
       function updateSlideshowState() {
         const shouldPlay =
           heroSlideIntervalMs > 0 &&
-          loadedSlideIndices().length > 1 &&
+          loadedHeroSlideIndices().length > 1 &&
           heroIsVisible &&
           !document.hidden &&
           !reducedMotionPreference.matches;
@@ -722,6 +801,13 @@
         loadNextDeferredHeroSlide();
       }
 
+      function redrawCurrentHeroCanvas() {
+        if (currentSlide === 0 || activeHeroCanvas < 0) return;
+        const image = loadedHeroImages.get(heroSlideSources[currentSlide]);
+        if (!image) return;
+        drawHeroImage(heroCanvases[activeHeroCanvas], image);
+      }
+
       if (heroSection && 'IntersectionObserver' in window) {
         const heroObserver = new IntersectionObserver(([entry]) => {
           heroIsVisible = entry.isIntersecting;
@@ -732,12 +818,17 @@
 
       document.addEventListener('visibilitychange', updateSlideshowState);
 
-      slides.forEach((slide) => {
-        if (!slide.dataset.src) {
-          slide.addEventListener('load', updateSlideshowState, { once: true });
-        }
+      window.addEventListener('resize', () => {
+        if (heroCanvasResizeFrame !== null) return;
+        heroCanvasResizeFrame = window.requestAnimationFrame(() => {
+          heroCanvasResizeFrame = null;
+          redrawCurrentHeroCanvas();
+        });
       });
 
+      // Resume the original automatic behavior: after the initial page load,
+      // fetch the decorative slides sequentially during idle time. As soon as
+      // the second photograph is ready, the 5.2-second autoplay timer starts.
       window.addEventListener('load', () => {
         const scheduleLoading = () => {
           deferredLoadingEnabled = true;

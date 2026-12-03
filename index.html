@@ -17,7 +17,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="fonts/Comfortaa-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/YesevaOne-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="pic/pic_6.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="pic/pic_2.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -41,6 +41,7 @@
       <a href="#practice">The practice</a>
       <a href="#schedule">Classes</a>
       <a href="#about">About Me</a>
+      <a href="#faqs">FAQs</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -51,7 +52,7 @@
         <!-- The first slide stays a real image so it can be discovered and painted
              immediately as the page's LCP element. Later autoplay slides are drawn
              onto canvases, preventing them from replacing the initial LCP candidate. -->
-        <img draggable="false" class="hero-slide hero-slide-base is-current" src="pic/pic_6.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" />
+        <img draggable="false" class="hero-slide hero-slide-base is-current" src="pic/pic_2.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" />
         <canvas class="hero-slide hero-canvas" data-hero-canvas></canvas>
         <canvas class="hero-slide hero-canvas" data-hero-canvas></canvas>
       </div>
@@ -59,7 +60,7 @@
 
       <div class="hero-content">
         <h1 data-reveal>Move with breath</h1>
-        <p class="hero-subtitle" data-reveal>Cultivate presence, strength and focus</p>
+        <p class="hero-subtitle" data-reveal>Learn a transformative practice that evolves with you</p>
         <div class="hero-body" data-reveal>
           <a class="outline-button" href="#schedule">SCHEDULE</a>
         </div>
@@ -105,35 +106,63 @@
 
     <section id="schedule" class="schedule-section">
       <div class="schedule-copy section-shell">
-        <h2 data-reveal>Classes</h2>
+        <h2 data-reveal>2027 Classes</h2>
+        <p class="schedule-levels" data-reveal>All levels and beginners welcome!</p>
 
-        <div class="schedule-info-group">
-          <p class="schedule-levels" data-reveal data-reveal-target=".schedule-info-group">All levels welcome!</p>
-
+        <div class="schedule-teacher-group">
+          <h3 class="schedule-teacher-title" data-reveal>Ashtanga yoga with Silvia</h3>
           <div class="schedule-details">
-            <p class="schedule-time" data-reveal data-reveal-target=".schedule-info-group">
-              <span>2026 Schedule</span>
-              <span>Tuesdays 07:00–08:15</span>
+            <p class="schedule-time" data-reveal>
+              <span>Mysore class</span>
+              <span>Tuesdays 07:00–08:15 AM</span>
             </p>
-            <p class="schedule-location" data-reveal data-reveal-target=".schedule-info-group">
+            <p class="schedule-location" data-reveal>
               <a class="schedule-highlight schedule-location-link" href="https://maps.app.goo.gl/HZg1mu7qRAue2WJt5" target="_blank" rel="noopener noreferrer">
                 <span class="schedule-venue" lang="de">Wege&nbsp;zu&nbsp;Dir&nbsp;Selbst</span>
                 <span class="schedule-address" lang="de">Im&nbsp;Westfeld&nbsp;19, 4055&nbsp;Basel</span>
               </a>
             </p>
-            <p class="schedule-invitation" data-reveal data-reveal-target=".schedule-info-group">
-              <a class="schedule-highlight" href="#contact">Come and try it out — your first lesson is free!</a>
-            </p>
+            <p class="schedule-price-cell" data-reveal>Single class · CHF 25</p>
           </div>
 
-          <p class="schedule-price" data-reveal data-reveal-target=".schedule-info-group">Single class · CHF 25</p>
+          <div class="flyer-thumb-row" data-reveal>
+            <button class="flyer-thumb-trigger" type="button" data-open-flyer aria-label="View the class flyer">
+              <img draggable="false" src="pic/Ashtangayogawithsilvia-thumbnail.webp" alt="" width="280" height="396" loading="lazy" decoding="async" />
+              <span><strong>Class flyer</strong></span>
+            </button>
+          </div>
         </div>
 
-        <div class="flyer-thumb-row" data-reveal>
-          <button class="flyer-thumb-trigger" type="button" data-open-flyer aria-label="View the class flyer">
-            <img draggable="false" src="pic/Ashtangayogawithsilvia-thumbnail.webp" alt="" width="280" height="396" loading="lazy" decoding="async" />
-            <span><strong>Class flyer</strong></span>
-          </button>
+        <div class="schedule-teacher-group schedule-magnolia-group">
+          <h3 class="schedule-teacher-title" data-reveal>Yoga Magnolia</h3>
+          <div class="schedule-details">
+            <p class="schedule-time" data-reveal>
+              <span>Mysore class</span>
+              <span>Fridays 06:00–08:00 AM</span>
+            </p>
+            <p class="schedule-location" data-reveal>
+              <a class="schedule-highlight schedule-location-link" href="https://maps.google.com/?q=R%C3%BCmelinbachweg+64,+4054+Basel" target="_blank" rel="noopener noreferrer">
+                <span class="schedule-address" lang="de">Rümelinbachweg 64, 4054 Basel</span>
+              </a>
+            </p>
+            <p class="schedule-price-cell" data-reveal><a class="schedule-highlight" href="https://www.yoga-magnolia.com/en" target="_blank" rel="noopener noreferrer">See studio website for pricing and abos</a></p>
+          </div>
+        </div>
+
+        <div class="schedule-teacher-group schedule-looking-glass-group">
+          <h3 class="schedule-teacher-title" data-reveal>The Looking Glass</h3>
+          <div class="schedule-details">
+            <p class="schedule-time" data-reveal>
+              <span>Mysore Sunday rotation</span>
+              <span>(updated schedule soon)</span>
+            </p>
+            <p class="schedule-location" data-reveal>
+              <a class="schedule-highlight schedule-location-link" href="https://maps.google.com/?q=Feldbergstrasse+1,+4057+Basel" target="_blank" rel="noopener noreferrer">
+                <span class="schedule-address" lang="de">Feldbergstrasse 1, 4057 Basel</span>
+              </a>
+            </p>
+            <p class="schedule-price-cell" data-reveal><a class="schedule-highlight" href="https://www.yoga-magnolia.com/en" target="_blank" rel="noopener noreferrer">See studio website for pricing and abos</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -163,11 +192,77 @@
       </div>
     </section>
 
+    <section id="faqs" class="faqs-section">
+      <div class="faqs-layout section-shell">
+        <div class="faqs-heading">
+          <h2>FAQs</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>I have never practised yoga before. Is it okay to start with Ashtanga?</summary>
+            <div class="faq-answer">
+              <p>Absolutely! In the Mysore room, each practitioner receives individual guidance and support from the teacher. The practice is adapted to your needs and abilities, and you will be guided step by step as you learn the sequence.</p>
+              <p>You don't need any previous yoga experience to get started!</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is a Mysore class? What is an Ashtanga led class?</summary>
+            <div class="faq-answer">
+              <p>In a Mysore room, each practitioner follows their individual sequence at their own pace. Every day is different, and so is every practice. It is a great opportunity to listen to yourself and your needs. I will be supporting you in adapting the practice to what works best for you in that moment.</p>
+              <p>If you are new to Ashtanga, I will be there to guide you step by step until you feel ready to practise independently. I will guide you through the sequence, support you as you memorise it, offer hands-on assistance in the postures (if you are comfortable with it), and suggest alternatives and variations whenever needed.</p>
+              <p>An Ashtanga-led class is generally not recommended for beginners. The teacher guides the Primary Series, following the traditional Sanskrit count and calling out the names of the postures. There are some verbal cues to guide you through the postures, but practitioners are generally expected to already know the sequence.</p>
+              <p>It is a wonderful opportunity to share the energy of the group, moving together and following the same breath and pace.</p>
+              <p>There will be guided (led) classes following the Ashtanga yoga tradition in the future.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How long does a Mysore practice last?</summary>
+            <div class="faq-answer">
+              <p>Mysore practice is individual, so the duration depends on your experience, the sequence you have learned, and the time you have available. Beginners usually start with a shorter practice, which gradually develops over time. Make sure to always leave some time for rest (Shavasana).</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is Ashtanga suitable for all levels and ages?</summary>
+            <div class="faq-answer">
+              <p>Yes! Ashtanga can be adapted to different levels of experience, bodies and abilities. You don't need to be flexible or strong to start. The practice develops gradually, respecting your starting point and individual needs.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What if I have an injury or physical limitations?</summary>
+            <div class="faq-answer">
+              <p>Please let me know before the practice if you have any injuries, physical limitations or other concerns. We can discuss how to adapt the practice to your needs.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What should I bring?</summary>
+            <div class="faq-answer">
+              <p>Wear comfortable clothes and bring a small towel. The shala has mats available for your use, but feel free to bring your own favourite mat.</p>
+              <p>It is advisable to remove jewellery and watches that might get in the way during your practice.</p>
+              <p>You are also welcome to bring some water.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What if I cannot attend every week?</summary>
+            <div class="faq-answer">
+              <p>That's absolutely fine. The most important thing is to find a rhythm that works for you and your life. You are welcome to practise at your own pace.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="contact-section">
       <div class="contact-heading" data-reveal>
         <h2>Contact</h2>
-        <p>If you'd like to join a class, please reserve your spot in advance.
-          <span class="contact-methods">Whether you'd like to book your place or ask any question,<br class="contact-desktop-break" /> I'd love to hear from you via WhatsApp, email, or Instagram.</span>
+        <p>Are you ready to start or continue your Ashtanga yoga journey?
+          <span class="contact-methods">I'd love to hear from you via WhatsApp, email, or Instagram.</span>
         </p>
       </div>
 
@@ -190,6 +285,8 @@
         </div>
       </div>
     </section>
+
+
   </main>
 
   <footer class="site-footer">
@@ -648,11 +745,10 @@
       const heroBaseSlide = document.querySelector('.hero-slide-base');
       const heroCanvases = [...document.querySelectorAll('[data-hero-canvas]')];
       const heroSlideSources = [
-        'pic/pic_6.webp',
-        'pic/pic_1.webp',
         'pic/pic_2.webp',
+        'pic/pic_3.webp',
+        'pic/pic_1.webp',
         'pic/pic_4.webp',
-        'pic/pic_5.webp',
         'pic/pic_7.webp',
       ];
       const deferredHeroSources = heroSlideSources.slice(1);

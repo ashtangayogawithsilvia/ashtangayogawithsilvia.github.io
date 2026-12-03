@@ -830,7 +830,90 @@ main {
 
 .contact-section {
   padding: 90px 0 100px;
+  background: var(--blush);
+}
+
+.faqs-section {
+  padding: 96px 0 108px;
   background: var(--white);
+}
+
+.faqs-layout {
+  max-width: 900px;
+}
+
+.faqs-heading {
+  margin-bottom: var(--section-title-gap);
+  text-align: center;
+}
+
+.faqs-heading h2 {
+  margin: 0;
+  color: var(--charcoal);
+  font-family: var(--serif);
+  font-size: var(--primary-title-size);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.018em;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 23px 48px 23px 4px;
+  color: var(--charcoal);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: clamp(1.05rem, 1.55vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  color: var(--terracotta);
+  font-family: Arial, sans-serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: -2px;
+}
+
+.faq-answer {
+  max-width: 790px;
+  padding: 0 48px 25px 4px;
+  color: var(--muted);
+  font-size: var(--body-text-size);
+  line-height: 1.8;
+}
+
+.faq-answer p + p {
+  margin-top: 1.15em;
 }
 
 .contact-heading {
@@ -1462,7 +1545,8 @@ main {
   }
 
   .schedule-section,
-  .contact-section {
+  .contact-section,
+  .faqs-section {
     padding-top: 68px;
     padding-bottom: 75px;
   }
@@ -1478,6 +1562,15 @@ main {
 
   .contact-card {
     gap: 24px;
+  }
+
+  .faq-item summary {
+    padding: 20px 38px 20px 2px;
+    font-size: 1rem;
+  }
+
+  .faq-answer {
+    padding: 0 10px 22px 2px;
   }
 }
 
@@ -1922,5 +2015,87 @@ main {
   .flyer-dialog-panel,
   .flyer-dialog-image {
     max-width: calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+}
+
+/* 2027 Classes: two teaching locations with the same three-column layout. */
+.schedule-section .schedule-levels {
+  margin: 0 0 clamp(42px, 5vw, 62px);
+}
+
+.schedule-teacher-group {
+  margin-top: 0;
+}
+
+.schedule-teacher-group + .schedule-teacher-group {
+  margin-top: clamp(58px, 7vw, 84px);
+}
+
+.schedule-teacher-title {
+  margin: 0 0 22px;
+  color: var(--charcoal);
+  font-family: var(--serif);
+  font-size: calc(var(--schedule-text-size) * 1.16);
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.schedule-price-cell {
+  min-height: 7.75rem;
+  margin: 0;
+  padding: 20px clamp(24px, 3.2vw, 44px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: var(--schedule-text-size);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.schedule-details .schedule-price-cell {
+  border-left: 1px solid var(--line);
+}
+
+.schedule-price-cell a {
+  font-family: var(--sans);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.schedule-magnolia-group .schedule-location-link {
+  min-height: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 62.5em),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 47.5em) {
+  .schedule-section .schedule-levels {
+    margin-bottom: 38px;
+    padding-bottom: 0;
+  }
+
+  .schedule-teacher-title {
+    margin-bottom: 12px;
+  }
+
+  .schedule-details .schedule-price-cell {
+    min-height: auto;
+    border-left: 0;
+    padding: 20px 0;
+  }
+
+  .schedule-details .schedule-price-cell::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 25%;
+    height: 1px;
+    background: var(--line);
+    transform: translateX(-50%);
   }
 }
